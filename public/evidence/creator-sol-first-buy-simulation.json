@@ -1,0 +1,65 @@
+{
+  "status": "unsigned-simulation-only",
+  "network": "solana-mainnet-beta",
+  "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "slot": 479862318,
+  "signature": null,
+  "profile": "satfold/dbc-2",
+  "ownerAuthorization": "Pending the signed Solana transaction. This unsigned simulation has no genesis signature.",
+  "broadcast": false,
+  "payer": "C6SFzGW5qWHdZXf6YQ7YuaBqnKo3pLEFKWm2D6vHTwGA",
+  "config": "FYa4DbiBHeaDZTthtNFAincApV4hEr4voSVX2JcYKkLN",
+  "configHash": "321b37a168627cd552a65f5f64cbad9453a7f439cc956d66e6f2ead17696978c",
+  "pool": "5hq9rr6pWinY3kAwyceicCKtunmYuRK4s6j3VSxWNZqZ",
+  "mint": "91mn9PcX9nPWWUhb9ufT3gMLHt7S7MJYM1adm17ntnmG",
+  "quoteMint": "5XZw2LKTyrfvfiskJ78AMpackRjPcyCif1WhUsPDuVqQ",
+  "baseVault": "D3wqkkk8DiV6Vki63dadfGmtwYr48hBsAGTSuXHA15zV",
+  "baseVaultAmount": "499980800698244",
+  "mintSupply": "500000000000000",
+  "mintAuthority": null,
+  "freezeAuthority": null,
+  "supply": {
+    "decimals": 6,
+    "cap": "1000000000000000",
+    "solanaAllocation": "500000000000000",
+    "bitcoinAllocation": "500000000000000"
+  },
+  "bitcoinRegistration": "Genesis file commitment in Solana memo. Bitcoin inscription requires separate funded publication.",
+  "quoteMintDecimals": 8,
+  "simulationPolicy": "Example choices for this test only; the payer stands in for both recipients.",
+  "memo": "satfold/dbc-2 genesis 662cc206f19a0442d1878a20fcba9f152b038d60bbc17bf19126c9ab11ab3c62",
+  "dbcFeeBps": 300,
+  "graduatedFeeBps": 300,
+  "fixedTradingFee": true,
+  "poolCreationFeeLamports": "0",
+  "creatorSharePercent": 0,
+  "feeClaimer": "C6SFzGW5qWHdZXf6YQ7YuaBqnKo3pLEFKWm2D6vHTwGA",
+  "simulatedDebitLamports": 19161400,
+  "computeUnits": 212448,
+  "wireBytes": 1225,
+  "lookupTables": [
+    "7cqUsV8MeJkdmVboT89ut9oCazCQTG6t7PrwDW3DcXwH"
+  ],
+  "creatorFirstBuy": {
+    "conversionSlot": 479862304,
+    "conversionWire": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAGCqTVBR7hGCQ01+M/lKPdl5XPvPI7GWokn4Wv1TQtTBZ3AOEUJYMSEN1zgA4Oxwxp7E0pCpi0Dmww3DKjN6WRUXKwMRYkszlNDTDK3WgHtderJjxi/Z6DqROpoTiQt+Q8MtejivoZC7q6GCwo4GLCP9XJNRBKC/FrGlncHg+tpSYSAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+FkEedVb8jHAbu50xW7OaBUH/bGy3qP0jlECsc2iVrwTj7Q/+if11/ZKdMCbHylYed5LCas238ndUUsyGqezjOXoaP4BH4F58cwPRkZtBKPvDpT39ApHWT8cBYroQkvP7CAHBAAFAtASEwAEAAkD0AcAAAAAAAAFAgABcAMAAACk1QUe4RgkNNfjP5Sj3ZeVz7zyOxlqJJ+Fr9U0LUwWdxQAAAAAAAAAODNjYzAzZDRhNmRlZGM2MzE0MWZrxRoAAAAAAKUAAAAAAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkGAgERIRKk1QUe4RgkNNfjP5Sj3ZeVz7zyOxlqJJ+Fr9U0LUwWdwcGAAIAEgUGAQEIGQABAhESBgYICQgTABQKAQILDA0GDg8QAwgnu2T6zDHErxRAQg8AAAAAAHwAAAAAAAAAMgAAAAAAAQAAABoQJwABBgMBAAABCQFiVERYyJhrqW8HhClsPjcMBaog8RhsIU6GelWPjGcNPAc0NSoyKywtBAIwMyg=",
+    "solInputLamports": "1000000",
+    "conversionMinimumWbtc": "123",
+    "conversionQuotedWbtc": "124",
+    "simulatedWbtcReceived": "124",
+    "wbtcInput": "124",
+    "minimumTokenOutput": "19103305247",
+    "simulatedTokenOutput": "19199301756",
+    "note": "Two independent unsigned RPC simulations. The second uses the public payer’s preexisting WBTC and the amount observed in the first simulation."
+  },
+  "instructions": [
+    "Meteora create_config2",
+    "Meteora initialize_virtual_pool_with_spl_token",
+    "Meteora creator first buy",
+    "Solana Memo"
+  ],
+  "protocolLog": [
+    "Program log: Instruction: CreateConfig2",
+    "Program log: Instruction: InitializeVirtualPoolWithSplToken"
+  ]
+}

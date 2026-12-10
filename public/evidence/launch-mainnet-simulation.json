@@ -1,0 +1,50 @@
+{
+  "status": "unsigned-simulation-only",
+  "network": "solana-mainnet-beta",
+  "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "slot": 479850388,
+  "signature": null,
+  "profile": "satfold/dbc-2",
+  "ownerAuthorization": "Pending the signed Solana transaction. This unsigned simulation has no genesis signature.",
+  "broadcast": false,
+  "payer": "6nYPPoSuVwKbVCZMQxhMAQRJAnCT4nivfX1qvDHYjuEM",
+  "config": "ByeW5acSfAMV7G9At9kmyuPqwbrHtDN2wx1uoXr7gx6V",
+  "configHash": "89820da06737e1808d7a688839f753c8bdc85f70bc078d65ef3e51f00437ee7f",
+  "pool": "7ZkPPqoTVsnRUSY7jtxCdPhaC4CEQhkTC8Gf73uoUSGT",
+  "mint": "DaM7tLKWJFRU6nFXETYZmJPXq1kE7JrTzkMvv2AmNpie",
+  "quoteMint": "5XZw2LKTyrfvfiskJ78AMpackRjPcyCif1WhUsPDuVqQ",
+  "baseVault": "8QqdNUHqK61dp2AyzXycbysvPNJwnFVsW6rqQnzLy4ye",
+  "baseVaultAmount": "500000000000000",
+  "mintSupply": "500000000000000",
+  "mintAuthority": null,
+  "freezeAuthority": null,
+  "supply": {
+    "decimals": 6,
+    "cap": "1000000000000000",
+    "solanaAllocation": "500000000000000",
+    "bitcoinAllocation": "500000000000000"
+  },
+  "bitcoinRegistration": "Genesis file commitment in Solana memo. Bitcoin inscription requires separate funded publication.",
+  "quoteMintDecimals": 8,
+  "simulationPolicy": "Example choices for this test only; the payer stands in for both recipients.",
+  "memo": "satfold/dbc-2 genesis a00a171c94548ec7bc015573712d54a1685d9d646e4f7fc2b914c859d8b1fc47",
+  "dbcFeeBps": 300,
+  "graduatedFeeBps": 300,
+  "fixedTradingFee": true,
+  "poolCreationFeeLamports": "0",
+  "creatorSharePercent": 0,
+  "feeClaimer": "6nYPPoSuVwKbVCZMQxhMAQRJAnCT4nivfX1qvDHYjuEM",
+  "simulatedDebitLamports": 18406925,
+  "computeUnits": 166295,
+  "wireBytes": 1148,
+  "lookupTables": [],
+  "instructions": [
+    "Meteora create_config2",
+    "Meteora initialize_virtual_pool_with_spl_token",
+    "Solana Memo"
+  ],
+  "protocolLog": [
+    "Program log: Instruction: CreateConfig2",
+    "Program log: Instruction: InitializeVirtualPoolWithSplToken"
+  ]
+}

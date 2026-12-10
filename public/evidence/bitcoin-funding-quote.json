@@ -1,0 +1,43 @@
+{
+  "kind": "signed-provider-estimate",
+  "network": "Bitcoin mainnet to Solana mainnet",
+  "broadcast": false,
+  "provider": "NEAR Intents 1Click",
+  "quote": {
+    "quote": {
+      "amountIn": "100000",
+      "amountInFormatted": "0.001",
+      "amountInUsd": "47.552000000000",
+      "minAmountIn": "100000",
+      "amountOut": "800735869",
+      "amountOutFormatted": "0.800735869",
+      "amountOutUsd": "47.523673825150",
+      "minAmountOut": "796732189",
+      "timeEstimate": 802,
+      "refundFee": "1900",
+      "withdrawFee": "168492"
+    },
+    "quoteRequest": {
+      "dry": true,
+      "depositMode": "SIMPLE",
+      "swapType": "EXACT_INPUT",
+      "slippageTolerance": 50,
+      "originAsset": "1cs_v1:btc:native:coin",
+      "depositType": "ORIGIN_CHAIN",
+      "destinationAsset": "nep141:sol.omft.near",
+      "amount": "100000",
+      "refundTo": "bc1q593mn5mylpp3ve7jyr4emrr6r8mum08y2emqe3",
+      "refundType": "ORIGIN_CHAIN",
+      "recipient": "BVq9AY6nofofWNdFJpUwAJS93KYGB7HzSBHsZsHmqPYb",
+      "recipientType": "DESTINATION_CHAIN",
+      "deadline": "2026-12-10T17:28:57.261Z",
+      "confidentiality": "public",
+      "quoteWaitingTimeMs": 0,
+      "insured": false,
+      "appFees": []
+    },
+    "signature": "ed25519:34BmGCedN5Jj71X7WUNyNtzLfG2PQuAqZq8Mzsusmy2kFPu2ef2idWjTQvqfctMsJzbnouFroky8N2kMYZaftQru",
+    "timestamp": "2026-12-10T16:28:58.082Z",
+    "correlationId": "1b36cdb5-72fe-49e0-91fc-d8c98a0db816"
+  }
+}

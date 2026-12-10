@@ -1,0 +1,50 @@
+{
+  "status": "unsigned-simulation-only",
+  "network": "solana-mainnet-beta",
+  "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "slot": 479850539,
+  "signature": null,
+  "profile": "satfold/dbc-2",
+  "ownerAuthorization": "Pending the signed Solana transaction. This unsigned simulation has no genesis signature.",
+  "broadcast": false,
+  "payer": "6nYPPoSuVwKbVCZMQxhMAQRJAnCT4nivfX1qvDHYjuEM",
+  "config": "C2He7oRAJrCZRAEeWZaZhEyLBab8XCSUWnyRYnzg6hY2",
+  "configHash": "803c0a52f256bc61a1ee14f0c55b034a83f83a6bc8fcdff362745540fd9fac6a",
+  "pool": "3mDCg4oyXbPW3dPUJBnWmfmBrukVDZAUkqrcy3sQ6YPw",
+  "mint": "FNfTiimu7DMD3WteRojFr1Q97aeWqeDoep9bN8SiQXu7",
+  "quoteMint": "5XZw2LKTyrfvfiskJ78AMpackRjPcyCif1WhUsPDuVqQ",
+  "baseVault": "EL1yaLf7xJxVL8dUMXkc4QEk6Mz7xb5bacC1tQTpMSJe",
+  "baseVaultAmount": "500000000000000",
+  "mintSupply": "500000000000000",
+  "mintAuthority": null,
+  "freezeAuthority": null,
+  "supply": {
+    "decimals": 6,
+    "cap": "1000000000000000",
+    "solanaAllocation": "500000000000000",
+    "bitcoinAllocation": "500000000000000"
+  },
+  "bitcoinRegistration": "Genesis file commitment in Solana memo. Bitcoin inscription requires separate funded publication.",
+  "quoteMintDecimals": 8,
+  "simulationPolicy": "Example choices for this test only; the payer stands in for both recipients.",
+  "memo": "satfold/dbc-2 genesis e168cc51522363fd7269ac0c2bdbc66a291543e5811ec8de94f3de156b97e14c",
+  "dbcFeeBps": 25,
+  "graduatedFeeBps": 25,
+  "fixedTradingFee": true,
+  "poolCreationFeeLamports": "0",
+  "creatorSharePercent": 0,
+  "feeClaimer": "6nYPPoSuVwKbVCZMQxhMAQRJAnCT4nivfX1qvDHYjuEM",
+  "simulatedDebitLamports": 18406925,
+  "computeUnits": 160295,
+  "wireBytes": 1148,
+  "lookupTables": [],
+  "instructions": [
+    "Meteora create_config2",
+    "Meteora initialize_virtual_pool_with_spl_token",
+    "Solana Memo"
+  ],
+  "protocolLog": [
+    "Program log: Instruction: CreateConfig2",
+    "Program log: Instruction: InitializeVirtualPoolWithSplToken"
+  ]
+}

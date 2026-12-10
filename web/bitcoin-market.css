@@ -1,0 +1,22 @@
+.sf-trade-destination{min-width:0;align-self:start}
+.sf-delivery-switch{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--rule);border-radius:8px;background:var(--card);padding:8px 12px;margin-bottom:8px;color:var(--sub);font:570 13px var(--sans)}
+.sf-delivery-switch>div{display:flex;gap:3px}
+.sf-delivery-switch button{padding:6px 9px;border:1px solid transparent;border-radius:4px;font:650 13px var(--sans);background:transparent;cursor:pointer}
+.sf-delivery-switch [aria-pressed=true][data-chain=Bitcoin]{background:#f9e3ca;border-color:#e7c9a3;color:#743d12}
+.sf-delivery-switch [aria-pressed=true][data-chain=Solana]{background:#eee3f8;border-color:#dac7e9;color:#543771}
+.sf-native-market{border:1px solid var(--rule);border-radius:8px;padding:clamp(14px,2vw,24px);background:var(--card);font:500 15px/1.45 var(--sans);overflow-wrap:anywhere}
+.sf-native-head{display:flex;align-items:center;gap:9px}.sf-native-head>span{border-radius:50%;display:grid;place-items:center;color:#743a0e;background:#fae5c8;width:32px;height:32px;font-weight:700}
+.sf-native-market h2{font:690 23px/1.1 var(--sans);letter-spacing:-.04em;margin:0}
+.sf-native-market p{color:var(--sub);font-size:14px;margin:10px 0}
+.sf-native-market a{color:var(--purple-ink);text-underline-offset:2px}
+.sf-native-market label{display:grid;gap:4px;font:600 14px/1.45 var(--sans);margin-top:10px}
+.sf-native-market label>input:not([type=checkbox]),.sf-native-market select{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--rule);border-radius:4px;background:#fffdf7;padding:8px;color:var(--coal);font:500 15px var(--sans)}
+.sf-native-market button{cursor:pointer;border:1px solid var(--rule);border-radius:5px;background:#f6f0e6;padding:7px 10px;color:var(--coal);font:630 14px var(--sans)}
+.sf-native-market button:disabled{opacity:.55;cursor:default}.sf-native-market .sf-native-cta{background:#f6ad60;margin-top:9px;color:#3b260f}
+.sf-native-review{display:grid;gap:7px;padding:12px;margin:12px 0;border:1px solid var(--rule);border-radius:6px}
+.sf-native-review>span{color:var(--sub);font-size:12px}.sf-native-review>strong{font-size:21px}.sf-native-review p{margin:3px 0}
+.sf-native-review dl{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:4px;margin:3px 0}.sf-native-review dd{text-align:right;margin:0}
+.sf-native-market .sf-native-check{display:flex;align-items:start;font-size:12px}.sf-native-check input{margin-top:3px}
+.sf-native-book{margin:14px 0;border-top:1px solid var(--rule);padding-top:11px}.sf-native-book>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--rule);padding:6px 0}
+.sf-native-market summary{cursor:pointer;font-weight:630}
+.sf-native-market .sf-native-error{color:#923b21}

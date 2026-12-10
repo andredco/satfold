@@ -1,0 +1,9 @@
+{
+  "name": "@satfold/bigint-buffer-js",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.cjs",
+  "types": "index.d.ts",
+  "license": "Apache-2.0",
+  "description": "The unmodified bigint-buffer 1.1.5 browser implementation, used on all platforms. No native addon."
+}

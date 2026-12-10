@@ -1,0 +1,111 @@
+{
+  "name": "First Firing",
+  "symbol": "KILN",
+  "standard": "kilnmark/0.1",
+  "networks": {
+    "bitcoin": "Bitcoin regtest",
+    "solana": "Solana local validator"
+  },
+  "mint": "2eFWWMCwrRriMLxM4QPNokw2CNGtq1n9iaNQrizNy8Fg",
+  "genesisInscription": "49514c2a845b980c88529514c8625d72e740be574001203256b09149a49f60a6i0",
+  "genesis": {
+    "bitcoin": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+    "solana": "8mMwUUGk4DLGivCm1aYWnE3BcNPUUFbJiFe8JZELGQCW"
+  },
+  "supply": {
+    "total": 1000000,
+    "bitcoin": 260000,
+    "solana": 740000
+  },
+  "transactions": [
+    {
+      "label": "Issue capped supply",
+      "description": "Mint the Solana allocation and permanently revoke mint authority.",
+      "chain": "solana",
+      "network": "localnet",
+      "id": "2CpVW6QuAW9EZi3Drez6ao273F3cL7DswSggLppoxA116kVZtQu8qMXtVP9xFTEwY5TraUYS8Fbxjgmo6nyDNC8V",
+      "href": "/evidence/01-issue.json",
+      "file": "01-issue.json"
+    },
+    {
+      "label": "Inscribe genesis",
+      "description": "Publish the asset rules and Bitcoin-side owner on Bitcoin regtest.",
+      "chain": "bitcoin",
+      "network": "regtest",
+      "id": "49514c2a845b980c88529514c8625d72e740be574001203256b09149a49f60a6",
+      "href": "/evidence/02-genesis.json",
+      "file": "02-genesis.json"
+    },
+    {
+      "label": "Transfer on Solana",
+      "description": "Send 25,000 units to a second local Solana wallet.",
+      "chain": "solana",
+      "network": "localnet",
+      "id": "5cN3XzEkbDjEPQgrSnffQKagiB4yzhzA8PGh8QonJMnXhDNpWGaq7ruEaWwEcar1UmoVaxLiMKHUYKGMqQQCcmev",
+      "href": "/evidence/03-transfer.json",
+      "file": "03-transfer.json"
+    },
+    {
+      "label": "Burn for Bitcoin",
+      "description": "Burn 10,000 units and bind the Bitcoin-side recipient key in the same transaction.",
+      "chain": "solana",
+      "network": "localnet",
+      "id": "DjqZovajDvpRPirjy6rj67qH7cuGTiZD8r9tDkNVzdMpFevYwaZ7ydMNVR2ArhTr7JvzLiSEHnSMkXGYVcvt3r4",
+      "href": "/evidence/04-burn.json",
+      "file": "04-burn.json"
+    },
+    {
+      "label": "Settle on Bitcoin",
+      "description": "Credit 10,000 units to the post-quantum recipient key.",
+      "chain": "bitcoin",
+      "network": "regtest",
+      "id": "05129a9577efa1c53233346832f7c1d372d729a9ace92a50ab7641a236df1702",
+      "href": "/evidence/05-claim.json",
+      "file": "05-claim.json"
+    },
+    {
+      "label": "Post-quantum transfer",
+      "description": "Move 500 settled units to a new owner with an ML-DSA-44 signature.",
+      "chain": "bitcoin",
+      "network": "regtest",
+      "id": "e5181754f519651789a61d1971b3d907836ff66669cd067838e593d3602b0719",
+      "href": "/evidence/06-pq-transfer.json",
+      "file": "06-pq-transfer.json"
+    }
+  ],
+  "verifiedAt": "2026-12-10T08:47:51.447Z",
+  "snapshot": {
+    "mint": "2eFWWMCwrRriMLxM4QPNokw2CNGtq1n9iaNQrizNy8Fg",
+    "name": "First Firing",
+    "symbol": "KILN",
+    "cap": "1000000",
+    "decimals": 0,
+    "solanaAllocation": "750000",
+    "bitcoinTotal": "260000",
+    "solanaAllocationLessClaims": "740000",
+    "balances": [
+      {
+        "owner": "MIIFMjALBglghkgBZQMEAxEDggUhAIjPTYP0DPBtieU4V5U4CsqhO+MQhPapPkwy80NOswUhCwhX/reJkCz1NIlZyCv6kn9FF+sxJ811sOXmhcs29Ryif0MQUYGlIkorj6QhlDzbi6GYMv0yp/dNkwAsIaU62Wc3R4leR/0Pils6sjs5pLK//Dyu6Csf1DM5CQX7sIfDzrIVN0meYor8pX5aw7M4UIwudFYMY5XI7KlLR4eGb8Sfqor3ZCPNcOYTvepOEBolCorHcoRPE6XmrAsPMIkiCAeHmCWTmk/DpbaXVZmD0bs9ih4lRXkYE2/cpA9P/0mp8qOrFSAbxq40Hhk3EW5ChuT6EZt1RzpO93qdL5Mniu1NPW93VBVFTtdLMa91ogOQcYt4eSptJruBIEcq4/pBzVM/+dLEBb3ugKfYMtW8zVWeZAQIwCHntgghgrdNa5wLM0BbTFoAxmgwRvORdW3n8YbGjwB7Fu2ELg7CM8qJPWZh6WKWR4eBelrwlh4vRsz/Dq4VIoBMzjbO1MFbyRHzM8LdaDxqk8cHldozF17Y75T94m19pNaNx5F47YegZCIi+MP9wHh0X5zAs0y8GLXasNKbLAekUVWJvmJAzOIXgn5+76ppO902cXzfgoVmOAjQMl30ODM+quVTUzfT1J0IwS43yn4IE9mbJtp7oA1OKtJ86m1b7TsSwt99nz7eKKHFwCyZUPEOliym0iuWzkplf9SWNYm1Uk4bdSFV3ivK4YNNfyIQFrDIH6D7CRQ0gdRPLqnQB+sBz8ZLnxhfn3Zmq8S0pmG26GX9YVZjWGgtoV5eiCEQrzR/urDNewALYWNZzylykgQ4qZQQ1Nl7S66MkJ5VazecNL4AQSv4xK69DY+CXYlGt5/K+cXpLTQUAWQhNMsYBiXmmrtM0pY+CVyA5ThWn3AsmW8YJfytdBI1q6+NCRx7iWRqupE7zyy0ztarFIE144039nFuGyYR70q2CTG81ZUYLutVi+xPmrRGSS2dqMp4xz41i5UvUI31bfobFYsYs3Q+Nqi31oPh87e7Fsj7AfDw6Nnq1pU46OvYSyrD+ZNBtu785VveNFbYjFRAy5gW6itNCMIXr7a14NgYqRC/LG6WjsiawJd0itrd8ru9/1yepHdzHOcVa4tMogmNGVF86iqb1sU/qfJS+o5DUHFJxCGQxyxnPtWz/YBWNEy2gIKK04h5CT24otiF/xaf5nEqerkQ8dMh1apR7E1j9VnmQde3P7mQpW5lffhYk4YkPSi9bLo6phhHNMHGFf5Sd6KpchPS1HYZNs4hb98galEd6r5xRFhLYlbmqr6udqNynlf8Ec3elrX70QHNYFKJ3wlRjuTzbQM7erT6PaQbYFjCVmQid1XuBvr9AufLn89jVbSVZF0d3vVGKjipKUSGXIjkTL5nek6xmE+/2fyWmyuYOlNzcykScxDFLoaBKA/vhmu4jC5OvSmyJu1hc2Bu0PHuL9leGpyxAJ4THBW7HrkN1REKypU7/f/SxhjJb1eZz8W46WcFoNQiRYbocvHodQUKBso29jQgFFjM4Z6ZvjjLvX5qfHP8fYGwNL4Ehtw7qON87FoxJmlROaoIJqLQkhcfP+Xbm7Z9lTSoP6qz8/02oJPS0vzy/8PH2Xb1q3wTIzG8u/+slUqOEc2muk96JEQF0HSQt7Ni/hou5zInUwRlIXYNLOGozgOrfX+/2x83Z3TQHZxaM9FZB6o6hhEd4oLITUktBqHS3llWi/3JhABOawIyjAiXRetaAth2tOc=",
+        "fingerprint": "15d41bddcca401c701f3da42bf3b44945986057a47bd29e33f2fa02f97f51f73",
+        "amount": "250000",
+        "nonce": "0"
+      },
+      {
+        "owner": "MIIFMjALBglghkgBZQMEAxEDggUhAN0n/B5+VOR33SU/OTAWqVukcSW/p5yGHai6Q3G54KXn0Y2TXu35/ZiL0hM0oTEUMOFMp3no23jT148hOydjsg2j+zjuUyO1Fbl+m+Es21QgTNVUP8co2VenBQSelouhHgLutFt1P5pYyOV03nxGt1jGnMeqzEUpUNONBoYW94jR+n5tzk5WWqFDwA4lqDqJRzF/46HiUcqc1qW4U+uVedgPR/MZzuvj46FaXpOfzUY7kTS4xOxY/lC/b+xS9unky3UKA/5nqm4twguJlI01ojww33PaTTgDzJQL9GrpCdoFBPIfNbUSh7Dr4G+k2ZJ+1gRtcB2uEjUj6oX1xK1xUs0YS8+ImJv8vsRwfw3rSlrSaLWYlKAYtAZHMeRgjHagr6ecRkbxqFtK9thN0U6YfHvtf1UsbrGWKLISAHCC/PZX6ddIxWw/wk24ZzvEKp52iCaLGhmGOO6PdWtIebtJcuy1S1rwbBnC7qiL+jeaR+gESgu7HSo0EO4E3+MSO/Je+mITyLSYBdzd9ByFvn2u+4I+aPwrxlnFp2PYImDxeZ/VTzVr5bWl8SEQ2Qg925pMuVWeQGEOuyCDEm8pFpb4aOvGevpAxsnslOBjy7qPobV2ZmGx/ew6N0olMY0xCEZNo6hyVDRHBliOIPYh/HAU2WrEU3q6VEfg0Jdajnqgv4ACp/DbxfEV/1Ycwhq0HLSv2w38ANP/GePdtbSuZ1gwpz6WKml9W7EXOS7wV0uVQ1SCwSSU7ZBZOjIPq5yfAtGfo+sef06xQM/CdshVcWhBjG9NQn8mI1BjIKnt9hXkYiF/QBMnLCZSc70SUW4XsVUPCbec6TPeEuSGHmqpNBcaU4Dvxq73K4rGSUp22KwUDNtVMBD0uoo0IbrxeljhcGB2L5veTgjgODM1aIjbluqgpEjz25EXwFTHHI94pTIGIl6ikpd5Ksi7+IQ2friT8Yzu+0ha4ThbJh3cGgZP420J5BnfDOKkqtSDEROm+y+vMzSKhTz0XWzCCW2CxK8Lh1klwi9uhVaqyJLYTIqR3YGkTskeHD7ZFZ0vyg8zQPxTIMEoQKb4TUBCyZEF0ZDayd+gqcAm1DDhQ9FoyH+NS+LXoa4qihiEpD1Wac79WP26qb8vLj/LLeyxQyjo37mZWstWN7XgmqVa1Z4mfsyxBYvPtb7we+Da9YMnBZYBW0sjuejQWi4X5MMJ52SSSk4w6ostMeUYq9+TyfAjUP7wZA629ETvZOfhzewrT/VcdiwOKHY1w7hSXSvIYdPJJW3D0EMJIGqbZMbSbxYnrMgsFpCKzKbHyeg06a/HIp6GUIqkVx6VUstjno/ni4Mt5PJ/sDPJrh6GzcwoeE7J2/H6+nbddViPghBdiMfD5CMC1t+65v6gd+F7TyNo6xPiH+eUhYNdOnnNviUbNLkDDn5XproQ2GAnX9fQmyZRkRhLZbjKiY60o82wDfsK6t2IJkPcerNuYzx+rPxex455XWGbBDfp8w0J9zhm5X4kagKb66mwSr1vNE+/PluOMp0Ad9dkvfP53QOLztjKMZWhesMZwhQRQC1f4d2TXOPFEJRT+jY4ypgBJfb1f2Ph9UP2MlJCV5CAU8IWcA46Kw72GAJm6nF7/NLnmRGklPmASJpVUqNDRDnDyWyrTnnHla99ecrpR6XsDANMbNevhkDCIoW8DepBJv8geG1eCVygMk20/2vE8M5iSRUOB5pzoqMqJSfrmWadRVJx7Yml/Wm8YFs5wdjqwb4=",
+        "fingerprint": "1c8b4feb840d863f6c18e2cea889c844429ce66a300e31e5904b603d734b6888",
+        "amount": "500",
+        "nonce": "0"
+      },
+      {
+        "owner": "MIIFMjALBglghkgBZQMEAxEDggUhAKPboez3aXnc2cM2RrupUJxU9iRP2pn2yS36aEBHgre1MPGQq08PNUQOMhNDK/AMYUrWtEPrh3sGGV93zP3Ydz0mYglSVs6+4M2/Ci93PAZvvUTwdNJiZNiiA5SZr00c1ODWqFSQe0hETYdUMKe5e6Udkf4q/EzVnPhppfCDLuRi+2Rnoq1tQdB+vS7JfZ3b8qYoZYjPfHuncMUQIrYFudY/1N6cZe1q0lfTY5pZCo/p7X2HiDmudUSMvqIZIuWMU0fpTjVfHH/XYYb8sthOOFgqt7dwhRvvORgYeYk5CeRM1S0F0piXl2gWdggkI4JSQAZOQdFpUDE44wx89C0V3E5VMtiyJUZeBc7fU7dfFl3K6bmtzfRG1scoe2pTNf5wVw1EmwPlAd/9m+MqK//kScBVt8VjpVqNIWpTDs0ji9Lg1uiTE1buuezx3fdg70IAv3Q3/kyItsW4cZTB0Lu4NidHh3z/HjzxS/V/N9f9doI+wJL//N5FyWIzkjX8jl8khJYqPBIKkcAI9D5tOHvAZaq5Tw233uxgOAz+tI4Q+kN9+SyYxd0O01yFtLYK9MdU1HXZCDd8+guMGbygt/calCiCVXUt2scZ9k4saDRjH1NvdP8Kfz97nOJJm6UVRghglmOBRVk8nAt7T6NDYep7BWGZjQvYYVUS+svBrtEcpmqo0P0GZOErdjqzZPV1tKr1Ghhr2lCrKxSUYmNi17nhYDDGHn9m3Z8rK+850S8GS6TTQd4uq5hQNOCR+g+3WtYEed4Mg/XdRSEPHZIoK5G9/1tC2icRWLoougW83mDCBX/2YMMwPSbxHiqoDKtRPEn1qq34ISu/bF/ux+E0vHnS/Q2irqDy8l/sVhgWaPJVDYZ8Cr+288d9XO6NccMzEGU+ToH1BarJQ9EiXfONZ1kB3dXlyIF+bzY9RSc2eYudGIh3Z5a6z6J+dqhRsPFSXUVRlbpg2QQVOH4+McNyyPb2wz+C/fuzNw5mwZhuzQ+5hTlGuf1lo0KanPnTl7PGiDnG8SRHf7cfhDGKgekZ4/agbd3DhfWkrYwdI7u6B5K4eev5N0MTm31GhsNNFrTVFgLBIxzccCZPxc6k93OgR7n7Y4V/+Q39ONkDHb+gWhjeU9fMQhUNRsgYN9EO1ReTYxZ5rsRUtQ6z5HsmiKcgOabc0SEZpN+o+OP72IZPnKIPxFXPi5t9koKrOj4Tsf9SArMRHsMFdlTqresGOZcdG/sN/GHn6XRB8a8KWcTAaXh5dPogbqbOjEiuVbswsJf6c9318K1uFDtDXKKjYyldAFoQY6dTPYSypQ6uBfx39mvBLPJruuGqn08UbtxtyVOJrtFaBFQAjBoDWDaNhUHcnLa9fgwvTuMzLZCp6WrlA9kTGT7PU9nS6BIRQ600sJ7DZZncuA17QwUvr+A2iyBxUCLeZzJYVqR5Q7+ROWZ2D4CH9claYXeXTZ6V9ltwIKduh/Nh6h3XcfyNr2R2Fqt/SmBBQ+feB2K5XHhxOqaVTnsYYqcF8rMb2kZdrqnFEUvCglGj1L+gFvj6PS+8dE48aqdEJMa4qdMfhLsidvkeD+cpoq/PFvFR1hCNJ+xyR20rt+AD0xptuDgM7ARuNg1Y+blee9QN+Hxv2Cqgz7mna+BWx3CQyarQt9/qsccDqaNc/AsfDs2uGw/p30REtgI9aNGd9iNMjMFo6+6ljcSRt/LFOFXfQHHe/yseP6Qy+diEQ7DSAoxi+rE6d8LNuT8XGK+t9+4=",
+        "fingerprint": "4f40eaa112b86118453bc1318949f8d745ac3079e29b1392a1c0e0d9d6d10f4f",
+        "amount": "9500",
+        "nonce": "1"
+      }
+    ],
+    "claims": [
+      "DjqZovajDvpRPirjy6rj67qH7cuGTiZD8r9tDkNVzdMpFevYwaZ7ydMNVR2ArhTr7JvzLiSEHnSMkXGYVcvt3r4"
+    ]
+  },
+  "replay": "/evidence/replay.json"
+}

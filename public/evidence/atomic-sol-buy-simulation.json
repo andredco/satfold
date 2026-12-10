@@ -1,0 +1,36 @@
+{
+  "network": "solana-mainnet",
+  "signature": null,
+  "broadcast": false,
+  "kind": "unsigned-external-market-test",
+  "review": {
+    "kind": "pool-trade",
+    "direction": "buy",
+    "mint": "F5qkXkjtCSPw4XjE3tHxzz8ytTk55Eyyz4QQ4VvZATKH",
+    "pool": "GkqdcT3tukS2F4jnx66M7TYi6dB8GwBCEtra3RUiYedn",
+    "config": "4cpTPtgHQxqxRmnjWehq9rsx5C6hLviiAFcWaSq84LPR",
+    "configHash": "dea97869ccee954e902d47b974ab3732e052479ff88bd2bcc41f64409fa37d69",
+    "inputRaw": "11000000",
+    "minimumOutRaw": "38905345974582",
+    "quotedOutRaw": "39100850225711",
+    "route": "Raydium CLMM",
+    "curveFeeRaw": "28",
+    "curveFeeMint": "5XZw2LKTyrfvfiskJ78AMpackRjPcyCif1WhUsPDuVqQ",
+    "wbtcRaw": "1359",
+    "receivedRaw": "39100850225711",
+    "spentRaw": "11000000",
+    "wbtcSurplus": "7",
+    "owner": "C6SFzGW5qWHdZXf6YQ7YuaBqnKo3pLEFKWm2D6vHTwGA",
+    "wire": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAMFKTVBR7hGCQ01+M/lKPdl5XPvPI7GWokn4Wv1TQtTBZ38VPWUZ2vL6VJSP8J+pHdtxSvO3Kvap3/imGPa/njl4GwMRYkszlNDTDK3WgHtderJjxi/Z6DqROpoTiQt+Q8MtejivoZC7q6GCwo4GLCP9XJNRBKC/FrGlncHg+tpSYSbWUOxa16dAbIV8irNAZdrFdj2mLIDZgjPweAL0HPjBnqGkQlAfLd89IhLR0LTWxOtWhHC5D0wZxfDHXkTgJC0bQ6p8nyNcqySnSv29t3a0E49G0omSGIpL1xACrnhL1plrm0u2/SURfXvl9mA/2zT5SmxzG59DRaZxVt2X369H4DBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKmMlyWPTiSJ8bs9ECkUjg2DC1oTmdr/EIQEjnvY2+n4WQR51VvyMcBu7nTFbs5oFQf9sbLeo/SOUQKxzaJWvBOPtD/6J/XX9kp0wJsfKVh53ksJqzbfyd1RSzIap7OM5ejRQRAGQzlU7BzWTu+M4iXEWtbH+rKvDY4QpbI8ZKgQ1AlgDKUk97G31syxw5c6oDMNGQPaYBzJtd7jxmK0ytFJ2mNoH3KGvMgGcZ4sK1CiAVckO/yWaLEVILxThD7c2wg1wAv2UoUllWL8K4D12K4uKaS34hFcpTO8y63voumoaGzWzIDHsAskwhAgOEM/SKoPyo7n6BkDPA/h+6co3/UMBqfVFxh70WY12tQEVf3CwMEkxo8hVnWl27rLXwgAAADGS5DjiNytJLsYR3AiY4hQjusGGDJ1Sr8OfK9rKnTHKAkIAAUC0BITAAgACQPQBwAAAAAAAAkCAAFwAwAAAKTVBR7hGCQ01+M/lKPdl5XPvPI7GWokn4Wv1TQtTBZ3FAAAAAAAAAAyZTAyZGY0OThiMWQyM2U3MDYyNetbswAAAAAApQAAAAAAAAAG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8AqQoCARshEqTVBR7hGCQ01+M/lKPdl5XPvPI7GWokn4Wv1TQtTBZ3CwYAAgAcCQoBAQwZAAECGxwKCgwNDB0AHhQBAhUWFwoYGRoDDCe7ZPrMMcSvFMDYpwAAAAAAVgUAAAAAAAAyAAAAAAABAAAAGhAnAAEKAwEAAAEJCwYABAAOCQoBAQ8QEBEFAgQGBw4cAAoKDxIPExlBSz9M61tbiE8FAAAAAAAANqFTW2IjAAAAAWJURFjImGupbweEKWw+NwwFqiDxGGwhToZ6VY+MZw08BzQ1KjIrLC0EAjAzKA==",
+    "slot": 479861532,
+    "blockhash": "EM4ZCJp9eRrfhBkGNWesUNonWwMbHAcWfVe25yrXKBVR",
+    "lastValidBlockHeight": 457869546,
+    "solDebitLamports": "11761975",
+    "networkFeeLamports": "7500",
+    "rentLamports": "754475",
+    "tracked": [
+      "CrnAhJbayj4xz83J6p3ga1t8TEyNnuneQ51thCeY3iL1",
+      "8N2pGfacunJuCG6ytKWu7NRnXnpKtihAUmoVszUtyt9E"
+    ]
+  }
+}

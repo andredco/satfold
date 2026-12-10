@@ -1,0 +1,20 @@
+{
+  "network": "Solana Devnet",
+  "cluster": "devnet",
+  "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "commitment": "finalized",
+  "algorithm": "SHA-256",
+  "artifact": "replay.json",
+  "sha256": "00235a384a1f12f988872d0f660cae7962ba466b48402eb116b7fd0206310d91",
+  "digest": "00235a384a1f12f988872d0f660cae7962ba466b48402eb116b7fd0206310d91",
+  "memo": "kilnmark/0.1 checkpoint sha256(replay.json)=00235a384a1f12f988872d0f660cae7962ba466b48402eb116b7fd0206310d91",
+  "signature": "5Kned4YRWZVQaeysEcoppkajEghHgq7TprP71AByh9XBgqeduqijgnCQcAhtrdjjtUxLxQrGV4XF4YPVXXv9ACNm",
+  "slot": 531488000,
+  "blockTime": 1796892600,
+  "signer": "7SHrRFSeCnbBAP8AxVKyijscTeH4edLFZuTNaSmJ9roo",
+  "feeLamports": 5000,
+  "transferredLamports": 0,
+  "explorerUrl": "https://explorer.solana.com/tx/5Kned4YRWZVQaeysEcoppkajEghHgq7TprP71AByh9XBgqeduqijgnCQcAhtrdjjtUxLxQrGV4XF4YPVXXv9ACNm?cluster=devnet",
+  "verifiedAt": "2026-12-10T08:50:01.175Z",
+  "rawBase64": "AdhE7CqXF2EPAUV15GmeuWZRUGJtlR2XbnNQdNjzxWnV7pQP2WRlV2yuVI07ados9MvaWF5wINAvDHptDn1bJgIBAAECX6CyShNtOZKd4StS1hAKXvz1oT02XIDq+tfpjyXO9Q4FSlNamSkhBk0k6HFg2jh8fDW13bySu4HkH6hAQQVEjVaYazvGIvBf5QQCKL2TENX6fHOuOSVoXRcs3QI54r06AQEBAGxraWxubWFyay8wLjEgY2hlY2twb2ludCBzaGEyNTYocmVwbGF5Lmpzb24pPTAwMjM1YTM4NGExZjEyZjk4ODg3MmQwZjY2MGNhZTc5NjJiYTQ2NmI0ODQwMmViMTE2YjdmZDAyMDYzMTBkOTE="
+}

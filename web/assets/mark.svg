@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs><clipPath id="sphere"><circle cx="32" cy="32" r="29"/></clipPath></defs>
+  <g transform="rotate(-19 32 32)" clip-path="url(#sphere)">
+    <circle cx="32" cy="32" r="29" fill="#ff952e"/>
+    <path d="M32 3a29 29 0 0 1 0 58C35 49 35 15 32 3Z" fill="#9561fb"/>
+    <g stroke="#30243b" stroke-width="2.1">
+      <ellipse cx="32" cy="32" rx="12" ry="29"/>
+      <path d="M32 3C35 15 35 49 32 61M32 3C7 9 7 55 32 61M32 3c25 6 25 52 0 58M3 32c11 7 47 7 58 0M6 18c10 8 41 9 51 3M6 45c13 6 39 7 51 2"/>
+    </g>
+  </g>
+  <circle cx="32" cy="32" r="29" stroke="#30243b" stroke-width="2.1"/>
+</svg>

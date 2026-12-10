@@ -1,0 +1,59 @@
+{
+  "name": "satfold",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "start": "node server/app.mjs",
+    "build": "vite build",
+    "test": "node --test protocol/*.test.mjs client/*.test.mjs demo/*.test.mjs mainnet/*.test.mjs",
+    "issue": "node demo/issue.mjs",
+    "chains": "node demo/chains.mjs",
+    "verify": "node protocol/cli.mjs",
+    "mainnet:shared-api": "node server/shared-api.mjs",
+    "mainnet:preflight": "node scripts/launch-preflight.mjs",
+    "mainnet:smoke": "node mainnet/simulate-product.mjs",
+    "mainnet:prepare-config": "node mainnet/meteora-operator.mjs config",
+    "mainnet:simulate-launch": "node mainnet/meteora-operator.mjs simulate-launch",
+    "mainnet:inspect-config": "node mainnet/meteora-operator.mjs inspect-config",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@bitcoinerlab/secp256k1": "2.0.0",
+    "@defuse-protocol/one-click-sdk-typescript": "0.1.26",
+    "@metamask/multichain-api-client": "0.12.0",
+    "@meteora-ag/cp-amm-sdk": "1.5.1",
+    "@meteora-ag/dynamic-bonding-curve-sdk": "2.0.1",
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.0.1",
+    "@noble/post-quantum": "0.5.4",
+    "@solana/spl-token": "0.4.14",
+    "@solana/web3.js": "1.98.4",
+    "@wallet-standard/app": "1.1.1",
+    "bitcoinjs-lib": "7.0.5",
+    "bn.js": "5.2.5",
+    "bs58": "4.0.1",
+    "buffer": "6.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "bigint-buffer": "file:vendor/bigint-buffer-js"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.2"
+  },
+  "overrides": {
+    "@coral-xyz/anchor": {
+      "toml": "5.0.1"
+    },
+    "@solana/web3.js": {
+      "jayson": "5.1.0"
+    },
+    "bigint-buffer": "$bigint-buffer"
+  }
+}

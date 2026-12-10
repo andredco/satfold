@@ -1,0 +1,41 @@
+{
+  "status": "unsigned-simulation-only",
+  "signed": false,
+  "broadcast": false,
+  "signature": null,
+  "network": "solana-mainnet-beta",
+  "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "rpc": "https://solana-rpc.publicnode.com",
+  "slot": 479805380,
+  "commitment": "confirmed",
+  "dbcProgram": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+  "quoteMint": "5XZw2LKTyrfvfiskJ78AMpackRjPcyCif1WhUsPDuVqQ",
+  "simulatedConfig": "Dcfs51sngZQXVpBfTAWw3ppvgC47BD3DggX2LkHQxJK",
+  "configHash": "ab6f0ce4420ac676b3e7b488adf00a3476e7bd91fb1900afa3a271edaf86f081",
+  "examplePayer": "6nYPPoSuVwKbVCZMQxhMAQRJAnCT4nivfX1qvDHYjuEM",
+  "context": "A public address stood in as payer and example recipient for this signature-free RPC simulation. The new configuration address exists only in the simulated state.",
+  "supply": {
+    "decimals": 6,
+    "cap": "1000000000000000",
+    "solanaAllocation": "500000000000000",
+    "bitcoinAllocation": "500000000000000"
+  },
+  "simulatedPreMigrationSupply": "500000000000000",
+  "simulatedPostMigrationSupply": "500000000000000",
+  "tokenType": 0,
+  "tokenUpdateAuthority": 1,
+  "fixedTokenSupplyFlag": 1,
+  "simulatedDebitLamports": 3038200,
+  "networkFeeLamports": 10000,
+  "illustrativeTerms": {
+    "curveFeeBps": 25,
+    "graduatedFeeBps": 25,
+    "creatorShareOfNonProtocolTradingFeesPercent": 0,
+    "poolCreationFeeLamports": "0",
+    "migrationThresholdWbtc": "0.1",
+    "migrationThresholdRaw": "10000000",
+    "solanaSupplyPercentageOnMigration": 20,
+    "feeClaimer": "6nYPPoSuVwKbVCZMQxhMAQRJAnCT4nivfX1qvDHYjuEM",
+    "leftoverReceiver": "6nYPPoSuVwKbVCZMQxhMAQRJAnCT4nivfX1qvDHYjuEM"
+  }
+}

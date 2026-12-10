@@ -1,0 +1,50 @@
+{
+  "status": "unsigned-simulation-only",
+  "network": "solana-mainnet-beta",
+  "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "slot": 479870780,
+  "signature": null,
+  "profile": "satfold/dbc-3",
+  "ownerAuthorization": "Pending the signed Solana transaction. This unsigned simulation has no genesis signature.",
+  "broadcast": false,
+  "payer": "DeXsDvvZzKhVux4YfDFE6p4acJLGzr8yKt5pSTjzZB8t",
+  "config": "2reZztPcfiZ41nXod4wYjDCxUJ7rqVmXxfMqkXxsWt8s",
+  "configHash": "b5725ac6b455fdd8e466b213b815405e49e886f19f795232709355ee3ec71c4b",
+  "pool": "FGsjyH1dzimTGP1XYJqCLC11FnsaHr3SoF2tDfgJyAgh",
+  "mint": "A84gn6wcYsERV1L6SGds99qqriRTpauMRmeUH76fmErn",
+  "quoteMint": "5XZw2LKTyrfvfiskJ78AMpackRjPcyCif1WhUsPDuVqQ",
+  "baseVault": "7kNGGGdCnt4kZTGbhLUQ9dfj3peQR11PfqcxMRDK5Dyc",
+  "baseVaultAmount": "500000000000000",
+  "mintSupply": "500000000000000",
+  "mintAuthority": null,
+  "freezeAuthority": null,
+  "supply": {
+    "decimals": 6,
+    "cap": "1000000000000000",
+    "solanaAllocation": "500000000000000",
+    "bitcoinAllocation": "500000000000000"
+  },
+  "bitcoinRegistration": "The v3 Solana memo commits to synthetic, all-zero Bitcoin inventory and checkpoint fields. This simulation creates no Bitcoin anchor or inscription. The separate Bitcoin regtest settlement vector exercises transfers.",
+  "quoteMintDecimals": 8,
+  "simulationPolicy": "Example choices for this test only; the payer stands in for both recipients.",
+  "memo": "satfold/dbc-3 genesis 1c5583656ae3e8d55a618cf107e509c162f5c0bed0bba99201e7f5b2cc1bad4c",
+  "dbcFeeBps": 300,
+  "graduatedFeeBps": 300,
+  "fixedTradingFee": true,
+  "poolCreationFeeLamports": "0",
+  "creatorSharePercent": 0,
+  "feeClaimer": "DeXsDvvZzKhVux4YfDFE6p4acJLGzr8yKt5pSTjzZB8t",
+  "simulatedDebitLamports": 18406925,
+  "computeUnits": 169295,
+  "wireBytes": 1148,
+  "lookupTables": [],
+  "instructions": [
+    "Meteora create_config2",
+    "Meteora initialize_virtual_pool_with_spl_token",
+    "Solana Memo"
+  ],
+  "protocolLog": [
+    "Program log: Instruction: CreateConfig2",
+    "Program log: Instruction: InitializeVirtualPoolWithSplToken"
+  ]
+}
