@@ -1,3 +1,4 @@
+import { inspectRecord } from './record-view.mjs';
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { connectBitcoin, getWalletSnapshot, subscribeWallet } from './wallet-session.mjs';
 import './bitcoin-market.css';
@@ -9,14 +10,6 @@ const count = (raw, d = 6) => {
   return (n / base).toLocaleString('en-US') + (f ? '.' + f : '');
 };
 const brief = (s) => s.slice(0, 8) + '…' + s.slice(-6);
-function download(name, text, type = 'application/json') {
-  const link = document.createElement('a');
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 export function DeliveryTrade({ children, entry, example }) {
   const [chain, set] = useState('Solana');
   return (
@@ -299,14 +292,10 @@ function Trade({ entry }) {
                 </p>
                 <button
                   onClick={() =>
-                    download(
-                      'satfold-reviewed.psbt',
-                      Uint8Array.from(atob(order.psbtBase64), (x) => x.charCodeAt(0)),
-                      'application/octet-stream',
-                    )
+                    inspectRecord('PSBT · base64', order.psbtBase64)
                   }
                 >
-                  Download PSBT
+                  View PSBT
                 </button>
                 <label>
                   Import signed PSBT
@@ -335,9 +324,9 @@ function Trade({ entry }) {
           )}
           <button
             className="sf-native-light"
-            onClick={() => download('satfold-bitcoin-order.json', JSON.stringify(signed || order, null, 2))}
+            onClick={() => inspectRecord('Bitcoin order receipt', signed || order)}
           >
-            Save order receipt
+            View order receipt
           </button>
         </div>
       )}
@@ -421,8 +410,8 @@ function Trade({ entry }) {
                 Review for rebroadcast
               </button>
             )}
-            <button onClick={() => download('satfold-bitcoin-sale.json', JSON.stringify(row, null, 2))}>
-              Save
+            <button onClick={() => inspectRecord('Bitcoin sale receipt', row)}>
+              View receipt
             </button>
           </div>
         ))}

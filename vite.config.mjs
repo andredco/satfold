@@ -43,6 +43,23 @@ const issuer = process.env.KILNMARK_LOCAL_API === '1'
   ? { '/api/': issuerTarget, '/evidence/local/': issuerTarget }
   : undefined;
 
+function privateOperator(server, enabled) {
+  server.middlewares.use('/satfold-operator', async (req, res, next) => {
+    const localPeer = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
+    const localHost = /^(?:127\.0\.0\.1|localhost|\[::1\])(?::[0-9]+)?$/.test(req.headers.host || '');
+    if (!enabled || !localPeer || !localHost || req.method !== 'GET' || req.url.split('?')[0] !== '/') {
+      res.writeHead(404).end();
+      return;
+    }
+    try {
+      const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Satfold · local operator</title></head><body><div id="operator"></div><script type="module" src="/@fs' + here('mainnet/operator-entry.jsx') + '"></script></body></html>';
+      const page = await server.transformIndexHtml('/satfold-operator', html);
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': "frame-ancestors 'none'" }).end(page);
+    } catch (error) {
+      next(error);
+    }
+  });
+}
 function registerLaunchDirectory(server) {
   const directory = createLaunchDirectory(here('.kilnmark/mainnet-launches'));
   const orders = createBitcoinOrders(here('.kilnmark/mainnet-launches'));
@@ -56,11 +73,18 @@ function registerLaunchDirectory(server) {
 export default defineConfig({
   root: here('web'),
   base: './',
+  cacheDir: here(process.env.SATFOLD_OPERATOR === '1' ? 'node_modules/.vite-operator' : 'node_modules/.vite'),
   publicDir: here('public'),
   plugins: [resolveBrowserEntries, react(), {
     name: 'kilnmark-launch-directory',
-    configureServer: registerLaunchDirectory,
-    configurePreviewServer: registerLaunchDirectory,
+    configureServer(server) {
+      privateOperator(server, process.env.SATFOLD_OPERATOR === '1');
+      registerLaunchDirectory(server);
+    },
+    configurePreviewServer(server) {
+      privateOperator(server, false);
+      registerLaunchDirectory(server);
+    },
   }],
   resolve: {
     alias: [{ find: /^buffer$/, replacement: require.resolve('buffer/') }],

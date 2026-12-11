@@ -15,9 +15,8 @@ Open [Satfold on localhost](http://127.0.0.1:5174/). The [technical guide](http:
 
 - The [launch studio](http://127.0.0.1:5174/#/mainnet) previews token artwork, optional website and first buy. Select a trading fee between 0.25% and 3% in 0.01% increments. Each active fee configuration fixes the bonding-curve rate and programs the initial DAMM v2 rate at graduation.
 - The homepage shows a sortable selection from [all verified launches](http://127.0.0.1:5174/#/markets). Each listing includes token artwork, ticker, USD price, fully diluted market cap and 24-hour pool volume when available. For a Satfold launch the fully diluted cap is the unit price multiplied by the full one-billion supply. An unreported volume is shown separately from a measured zero.
-- [Operator setup](http://127.0.0.1:5174/#/operator) lets a funded wallet simulate and activate a fee configuration with reviewed beneficiary addresses and creator share. Publish a reviewed catalog to make it available beyond the operator’s browser. [Operator guide](mainnet/meteora-operator.md)
 - The [Bitcoin terminal](http://127.0.0.1:5174/#/terminal) reads the live tip, blocks, fees, mempool, transactions and inscriptions. Use `help` to see the commands, or `verify <inscription-id>` to check a Satfold registration.
-- The [protocol ledger](http://127.0.0.1:5174/#/protocol) reports the verified launchpad share of DBC trading and launch fees. It keeps WBTC and SOL separate and exports exact values or bounds with pool and finalized slot.
+- The [protocol ledger](http://127.0.0.1:5174/#/protocol) reports the verified launchpad share of DBC trading and launch fees. It keeps WBTC and SOL separate and displays exact values or bounds with pool and finalized slot.
 - Artwork and metadata require a reachable public host. The studio supports a [local IPFS node](docs/artwork-node.md), Pinata or public HTTPS metadata. The user explicitly publishes artwork and the studio checks the published bytes before signing.
 
 ## Buying and pricing
@@ -30,7 +29,7 @@ Native Bitcoin settlement uses WBTC as the price reference, with one WBTC base u
 
 ## Mainnet readiness
 
-Run `npm run mainnet:preflight` while Vite is serving. A launch operator must activate and publish a funded Meteora fee configuration with the intended beneficiary addresses. A native-enabled coin also needs its own confirmed Bitcoin inventory anchor, signed issuance and confirmed registration. Successful simulation and regtest replay are separate from a funded release. [Operator setup](http://127.0.0.1:5174/#/operator) · [Bitcoin inventory setup](public/inventory-setup.md)
+Run `npm run mainnet:preflight` while Vite is serving. A launch operator must activate and publish a funded Meteora fee configuration with the intended beneficiary addresses. A native-enabled coin also needs its own confirmed Bitcoin inventory anchor, signed issuance and confirmed registration. Successful simulation and regtest replay are separate from a funded release. [First mainnet launch and funding](docs/first-mainnet-launch.md) · [Private operator guide](mainnet/meteora-operator.md) · [Bitcoin inventory setup](docs/inventory-setup.md)
 
 The preflight checks network and release configuration. Run `npm audit --omit=dev` to check current production dependency advisories. The lockfile pins the TOML parser used by Anchor and the JSON-RPC client used by Solana web3.js. The local `vendor/bigint-buffer-js` package contains the Apache-licensed JavaScript implementation from bigint-buffer 1.1.5. Both client and server use that implementation for integer conversion. The native Bitcoin settlement protocol has been exercised on regtest and has yet to undergo an independent audit.
 
@@ -57,4 +56,4 @@ python3 scripts/source-snapshot.py
 
 The smoke command uses the simulation RPC. It checks creation of a mainnet configuration and WBTC pool, verifies the 500M SPL balance and checks revocation of both authorities. For another rate supply a funded public address for simulation and the fee in basis points, for example `npm run mainnet:smoke -- YOUR_PUBLIC_ADDRESS 137`. A public launch receipt requires separate wallet-authorized Solana and Bitcoin transactions.
 
-The [Satfold repository](https://github.com/andredco/satfold) includes the standard, verifier, launchpad and transaction evidence. The source snapshot command generates a [downloadable archive](http://127.0.0.1:5174/downloads/satfold-source.zip) from an explicit manifest. The project uses the [MIT license](LICENSE). The bundled typeface, National Park, uses the [SIL Open Font License](public/licenses/fonts/national-park-OFL.txt).
+The [Satfold repository](https://github.com/andredco/satfold) includes the standard, verifier, launchpad and transaction evidence. The source snapshot command packages the release manifest in `.release/satfold-source.zip`. The project uses the [MIT license](LICENSE). The bundled typeface, Geist, uses the [SIL Open Font License](public/licenses/fonts/geist-OFL.txt).

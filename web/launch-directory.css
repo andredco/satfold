@@ -1,7 +1,7 @@
 .ld-directory {
-  --ld-rule: #d7d3c6;
-  --ld-ink: #25241e;
-  --ld-muted: #635f51;
+  --ld-rule: var(--rule);
+  --ld-ink: var(--coal);
+  --ld-muted: var(--sub);
   color: var(--ld-ink);
   min-width: 0;
 }
@@ -54,7 +54,7 @@
   gap: 6px;
   flex-shrink: 0;
   min-height: 36px;
-  color: #654479;
+  color: #4c4953;
   font-size: 14px;
   font-weight: 650;
 }
@@ -76,8 +76,8 @@
   align-items: stretch;
   padding: 3px;
   border-radius: 8px;
-  border: 1px solid #d0ccbf;
-  background: #eeece2;
+  border: 1px solid #e2e2e3;
+  background: #efefef;
   min-height: 39px;
 }
 .ld-sort button,
@@ -92,19 +92,20 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #535042;
-  font: 600 13px/1.2 var(--sans);
+  color: #595961;
+  font: 540 13px/1.2 var(--sans);
   white-space: nowrap;
   cursor: pointer;
 }
 .ld-sort button[aria-pressed='true'],
 .ld-other.ld-selected {
-  background: #302d25;
-  color: #fffaf0;
+  background: #fff;
+  color: #202023;
+  box-shadow: 0 1px 3px #1919201c;
 }
 .ld-sort button[aria-pressed='false']:hover,
 .ld-other:not(.ld-selected):hover {
-  background: #e2ded2;
+  background: #ececee;
 }
 .ld-other {
   position: relative;
@@ -132,10 +133,10 @@
   display: inline-flex;
   align-items: center;
   min-height: 39px;
-  border: 1px solid #ccc7b9;
+  border: 1px solid #dcdcdf;
   border-radius: 7px;
   background: var(--card);
-  color: #575244;
+  color: #56565b;
 }
 .ld-refresh {
   width: 39px;
@@ -207,11 +208,11 @@
   isolation: isolate;
   width: 100%;
   aspect-ratio: 1;
-  background-color: #e6dfd0;
+  background-color: #eee9e2;
   background-image: repeating-radial-gradient(
     circle at 10% 92%,
     transparent 0 17px,
-    #6f5c5212 18px 19px,
+    #6f5c5210 18px 19px,
     transparent 20px 33px
   );
   color: #554735;
@@ -271,7 +272,7 @@
 }
 .ld-title .ld-identity {
   max-width: 100%;
-  font: 690 clamp(18px, 1.7vw, 25px)/1.12 var(--sans);
+  font: 590 clamp(18px, 1.7vw, 24px)/1.12 var(--sans);
   letter-spacing: -0.055em;
   color: var(--ld-ink);
   text-decoration: none;
@@ -333,10 +334,10 @@
 }
 .ld-value[data-column='Market cap (FDV)'] {
   padding-bottom: 11px;
-  border-bottom: 1px solid #e2ded2;
+  border-bottom: 1px solid #ececee;
 }
 .ld-value[data-column='Market cap (FDV)'] dd {
-  font: 660 clamp(20px, 1.8vw, 26px)/1 var(--sans);
+  font: 560 clamp(20px, 1.8vw, 26px)/1 var(--sans);
   letter-spacing: -0.05em;
 }
 .ld-rail {
@@ -346,7 +347,7 @@
   align-items: center;
   gap: 5px 10px;
   padding: 10px 0 12px;
-  border-top: 1px solid #e2ded2;
+  border-top: 1px solid #ececee;
   color: var(--ld-muted);
   font-size: 11px;
 }
@@ -392,7 +393,7 @@
   max-width: 100%;
   height: 0.42em;
   border-radius: 2px;
-  background: #e6e1d6;
+  background: #eae9e9;
 }
 .ld-empty .ld-status {
   display: flex;
@@ -434,7 +435,7 @@
 }
 .ld-status button {
   display: block;
-  color: #654479;
+  color: #4c4953;
   background: transparent;
   border: 0;
   padding: 4px 0;
@@ -696,28 +697,40 @@
 .ld-art:has(img[data-loaded='true']) > span {
   visibility: hidden;
 }
-@media (min-width: 881px) {
-  .ld-empty.ld-grid .ld-status {
-    overflow: hidden;
-    isolation: isolate;
-    position: relative;
-  }
-  .ld-empty.ld-grid .ld-status::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: 22%;
-    right: -8%;
-    width: 49%;
-    aspect-ratio: 1;
-    background: url('./assets/mark.svg') center / contain no-repeat;
-    opacity: 0.08;
-    pointer-events: none;
-  }
-}
-
 .ld-value dd [title] {
   position: relative;
   z-index: 2;
   cursor: help;
+}
+
+/* Keep the zero-launch state compact while the example uses its real market data. */
+.ld-empty .ld-status {
+  border: 1px solid var(--ld-rule); border-radius: 12px; background: var(--card);
+}
+.ld-status-icon { border: 0; background: #f4f1ed; color: #76624c; }
+.ld-status strong { font: 560 clamp(18px, 1.6vw, 23px)/1.2 var(--sans); letter-spacing: -.04em; }
+.ld-status p { max-width: 41ch; }
+.ld-launch { border-color: var(--ld-rule); border-radius: 7px; }
+.ld-empty.ld-grid { grid-template-columns: 1.15fr 1fr; gap: 14px; }
+.ld-empty.ld-grid .ld-status { grid-area: 1 / 1; flex-direction: row; align-items: center; justify-content: flex-start; padding: clamp(18px, 2.7vw, 40px); }
+.ld-empty.ld-grid .ld-example { grid-area: 1 / 2; }
+.ld-empty .ld-example .ld-listing { flex-direction: row; align-items: stretch; width: 100%; height: 100%; overflow: hidden; border-radius: 12px; }
+.ld-empty .ld-example .ld-cover { align-self: center; width: clamp(110px, 11.5vw, 172px); aspect-ratio: 1; flex: none; border: 0; border-radius: 9px; margin: 12px 0 12px 12px; }
+.ld-empty .ld-example .ld-body { padding: 14px 16px 0; }
+.ld-empty .ld-example .ld-rail { padding: 7px 0 9px; }
+.ld-empty .ld-example .ld-cover-arrow { display: none; }
+.ld-example .ld-preview-label { font-size: 10px; }
+.ld-identity::after { z-index: 1; }
+@media (max-width: 800px) {
+  .ld-empty.ld-grid { grid-template-columns: 1fr 1.22fr; gap: 10px; }
+  .ld-empty.ld-grid .ld-status { display: grid; align-content: center; justify-content: start; padding: 16px; }
+  .ld-empty .ld-example .ld-cover { width: clamp(95px, 14vw, 125px); }
+}
+@media (max-width: 625px) {
+  .ld-empty.ld-grid { grid-template-columns: minmax(0,1fr); }
+  .ld-empty.ld-grid .ld-status { grid-area: auto; display: flex; padding: 16px; }
+  .ld-empty.ld-grid .ld-example { grid-area: auto; }
+  .ld-empty .ld-example .ld-cover { width: clamp(105px, 29vw, 145px); }
+  .ld-empty .ld-example .ld-value[data-column='Market cap (FDV)'] { flex-direction: row; align-items: baseline; }
+  .ld-empty .ld-example .ld-rail { font-size: 10px; }
 }

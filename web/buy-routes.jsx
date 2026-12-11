@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { POOL_WBTC, buyAccess } from '../mainnet/buy-routes.mjs';
 import { connectSolana, getWalletSnapshot, subscribeWallet } from './wallet-session.mjs';
-import { decimal, Export, useLookup } from './proof-controls.jsx';
+import { decimal, RecordView, useLookup } from './proof-controls.jsx';
 import { AmountField, SummaryRows, saved, exclusive } from './trade-controls.jsx';
 import { BitcoinFunding } from './bitcoin-payment.jsx';
 import './buy-routes.css';
@@ -92,9 +92,9 @@ function SolTrade({ entry, direction, access, initialAmount, owner }) {
         <a target="_blank" rel="noreferrer" href={'https://explorer.solana.com/tx/' + receipt.signature}>
           Transaction ↗
         </a>
-        <Export file="satfold-trade-receipt.json" data={receipt}>
-          Save receipt ↓
-        </Export>
+        <RecordView data={receipt}>
+          View receipt
+        </RecordView>
         <p>Check this signature before placing another order.</p>
         {finalized ? (
           <button type="button" onClick={done}>
@@ -231,9 +231,9 @@ function OrderReview({ amount, entry, direction, owner, access, store, storageKe
               Inspect pool ↗
             </a>
           )}
-          <Export file={reviewed ? 'satfold-unsigned-trade.json' : 'satfold-trade-quote.json'} data={r}>
-            Download {reviewed ? 'simulation' : 'quote'} ↓
-          </Export>
+          <RecordView data={r}>
+            View {reviewed ? 'simulation' : 'quote'}
+          </RecordView>
         </div>
       )}
       {(job.error || sendJob.error) && (

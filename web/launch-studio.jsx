@@ -1,15 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { getMainnetTemplates, isLoopback } from '../mainnet/template.mjs';
+import { getMainnetTemplates } from '../mainnet/template.mjs';
+import { inspectRecord } from './record-view.mjs';
 import { MAINNET_SUPPLY } from '../mainnet/preset.mjs';
 import { metadataForLaunch, checkHostedMetadata } from '../mainnet/token-metadata.mjs';
 import { mountMainnetIssuer, mountMainnetRecovery, hasMainnetLaunchReceipt } from './mainnet-issuer.mjs';
 import {
-  artworkBase64,
   blankLaunch,
   checkedArtwork,
   checkedCreatorTerms,
   checkedFields,
-  downloadFile,
+  artworkBase64,
   restoreExport,
   storedDraft,
 } from './launch-draft.mjs';
@@ -296,6 +296,7 @@ export function LaunchStudio() {
     rev = useRef(0),
     upload = useRef(null),
     importFile = useRef(null),
+    draftText = useRef(null),
     reviewBox = useRef(null);
   useEffect(() => {
     function openFunded(event) {
@@ -361,7 +362,7 @@ export function LaunchStudio() {
         if (alive) setSaveStatus('Draft saved on this device');
       })
       .catch(() => {
-        if (alive) setSaveStatus('Use Download draft to save a copy');
+        if (alive) setSaveStatus('This browser could not save your draft');
       });
     return () => {
       alive = false;
@@ -445,20 +446,17 @@ export function LaunchStudio() {
       if (importFile.current) importFile.current.value = '';
     }
   }
-  async function downloadDraft() {
+  async function inspectDraft() {
     try {
-      const clean = checkedFields(fields);
-      downloadFile(clean.symbol.toLowerCase() + '-launch-draft.json', {
-        network: 'mainnet',
+      await inspectRecord('Launch draft recovery record', {
         stage: 'unsigned-draft',
-        ...clean,
-        ...MAINNET_SUPPLY,
-        quoteMint: '5XZw2LKTyrfvfiskJ78AMpackRjPcyCif1WhUsPDuVqQ',
+        network: 'mainnet',
+        ...checkedFields(fields),
         metadataUri: savedUri || null,
         ...(art && { artwork: { name: art.name, type: art.type, base64: await artworkBase64(art) } }),
       });
-    } catch (e) {
-      setError(e.message);
+    } catch (err) {
+      setError(err.message);
     }
   }
   async function submit(e) {
@@ -520,6 +518,15 @@ export function LaunchStudio() {
       </header>
       {recover && (
         <div className="ls-recovery">
+          <details>
+            <summary>Restore a draft record</summary>
+            <label>Draft JSON<textarea ref={draftText} maxLength={3200000} spellCheck={false}/></label>
+            <button type="button" className="ls-text" disabled={!!busy} onClick={() => {
+              const record = new Blob([draftText.current.value], { type: 'application/json' });
+              draftText.current.value = '';
+              void loadFile(record);
+            }}>Restore draft</button>
+          </details>
           <WalletFlow recover />
         </div>
       )}
@@ -819,24 +826,18 @@ export function LaunchStudio() {
               )}
               {!pin && (
                 <div className="ls-pending">
-                  <b>{pct(review.feeBps)} preset awaits activation</b>
+                  <b>{pct(review.feeBps)} launches are not open yet</b>
                   <p>
-                    This draft is ready to save. An operator must activate the matching Meteora fee
-                    configuration before a wallet can sign.
+                    You can keep editing your draft on this device.
                   </p>
-                  {isLoopback() && (
-                    <a className="ls-text" href="#/operator">
-                      Open operator setup →
-                    </a>
-                  )}
                 </div>
               )}
               {pin && ready && <WalletFlow draft={draft} pin={pin} />}
-              <div className="ls-form-actions">
-                <button type="button" className="btn secondary" onClick={downloadDraft}>
-                  Download launch draft
-                </button>
-              </div>
+              <details>
+                <summary>Draft recovery</summary>
+                <p>This browser keeps a local draft. To continue elsewhere, keep its recovery record in private storage and import it on the other device.</p>
+                <button type="button" className="ls-text" onClick={inspectDraft}>View draft recovery record</button>
+              </details>
             </section>
           )}
           {error && (
@@ -847,29 +848,6 @@ export function LaunchStudio() {
         </div>
         <div>
           <LaunchPreview fields={fields} src={src} />
-          <details className="ls-network-details">
-            <summary>Mainnet readiness</summary>
-            <p>
-              {pin
-                ? 'The selected fee has an active configuration. Wallet review simulates your exact transaction.'
-                : 'You can design and review your draft now. Signing opens for each fee when its mainnet configuration is active.'}
-            </p>
-            {isLoopback() && <a href="#/operator">Operator setup ↗</a>}{' '}
-            <a
-              href={new URL('evidence/launch-mainnet-simulation.json', document.baseURI).href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Issuance simulation ↗
-            </a>{' '}
-            <a
-              href={new URL('evidence/creator-sol-first-buy-simulation.json', document.baseURI).href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Creator SOL purchase simulation ↗
-            </a>
-          </details>
         </div>
       </div>
     </div>

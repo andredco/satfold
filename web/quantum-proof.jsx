@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLookup, Export } from './proof-controls.jsx';
+import { useLookup, RecordView } from './proof-controls.jsx';
 import './quantum.css';
 
 const asset = (name) => new URL('evidence/' + name, document.baseURI).href;
@@ -52,16 +52,16 @@ function Bench({ mode }) {
   const job = useLookup(),
     isExample = mode === modes[0],
     isProof = mode === modes[1];
-  const current = isExample ? mode : isProof ? file : text;
+  const current = isExample ? mode : isProof ? file || text : text;
   function run() {
     setExamined(current);
     job.run(async (signal) => {
       if (isExample) return checkExample(signal);
       const api = await import('./quantum-evidence.mjs');
-      if (isProof && (!file || file.size > 250000)) throw Error('Choose a proof JSON file under 250 kB.');
+      if (isProof && (file?.size ?? new Blob([text]).size) > 250000) throw Error('Use a proof record under 250 kB.');
       let proof;
       if (isProof) {
-        const input = JSON.parse(await file.text());
+        const input = JSON.parse(file ? await file.text() : text);
         if (input.scope && input.inscription) {
           const { verifyGenesisVector } = await import('../mainnet/launch-vector.mjs');
           const auth = verifyGenesisVector(input);
@@ -89,19 +89,20 @@ function Bench({ mode }) {
           {isExample
             ? 'Verify the launch example'
             : isProof
-              ? 'Verify a downloaded proof'
+              ? 'Verify a saved proof'
               : 'Sign a message on this device'}
         </h2>
         <p>
           {isExample
             ? 'Check a Bitcoin regtest reveal with six confirmations and an offline Solana issuance signed by two test keys. The verifier reads the actual witness, memo and signature bytes.'
             : isProof
-              ? 'Choose a proof exported from a coin page. A signature-only file checks the signed bytes locally. Use the chain verifier to establish the public launch and its inclusion.'
+              ? 'Paste the proof from a coin page or open its JSON record. A signature-only file checks the signed bytes locally. Use the chain verifier to establish the public launch and its inclusion.'
               : 'The browser generates a disposable ML-DSA-44 key for your message and checks the signature against the original and an altered message.'}
         </p>
         {isProof && (
           <label className="qp-label">
             Proof JSON
+            <textarea rows="3" spellCheck={false} maxLength={250000} value={text} disabled={!!file} placeholder="Paste a public proof" onChange={e => setText(e.target.value)} />
             <input
               type="file"
               accept=".json,application/json"
@@ -125,7 +126,7 @@ function Bench({ mode }) {
         )}
         <button
           className="ws-cta"
-          disabled={job.busy || (isProof && !file) || (!isProof && !isExample && !text.trim())}
+          disabled={job.busy || (isProof && !file && !text.trim()) || (!isProof && !isExample && !text.trim())}
           onClick={run}
         >
           {job.busy
@@ -166,10 +167,10 @@ function Bench({ mode }) {
                 <div className="qp-block">
                   <b>Bitcoin owner signatures verified</b>
                   <span>Commit and reveal each carry a separate owner signature in the public receipt.</span>
-                  <div className="qp-download-actions">
-                    <Export file="satfold-bitcoin-receipt.json" data={value.bitcoinReceipt}>
-                      Download Bitcoin receipt
-                    </Export>
+                  <div className="qp-evidence-actions">
+                    <RecordView data={value.bitcoinReceipt}>
+                      View Bitcoin receipt
+                    </RecordView>
                     <a className="mn-link" href="#/bitcoin-receipt">
                       Inspect both transactions
                     </a>
@@ -181,25 +182,25 @@ function Bench({ mode }) {
           )}
         </div>
       </section>
-      <section className="ws-card qp-download">
+      <section className="ws-card qp-evidence">
         <h2>Check it independently</h2>
         <p>
-          Download the public evidence and verify the signature with Node.js 26 or later. The command uses
+          Verify the public evidence with Node.js 26 or later. The command uses
           Node’s built-in cryptography.
         </p>
-        <div className="qp-download-actions">
+        <div className="qp-evidence-actions">
           {value && (
-            <Export file="satfold-signature.json" data={value.proof}>
-              Download signature
-            </Export>
+            <RecordView data={value.proof}>
+              View signature
+            </RecordView>
           )}
           {isExample && (
-            <a className="mn-link" href={asset('satfold-genesis-vector.json')} download>
-              Download full launch example
+            <a className="mn-link" href={asset('satfold-genesis-vector.json')} target="_blank" rel="noreferrer">
+              View full launch example
             </a>
           )}
-          <a className="mn-link" href={asset('verify-ml-dsa.mjs')} download>
-            Download verifier
+          <a className="mn-link" href="https://github.com/andredco/satfold/blob/main/public/evidence/verify-ml-dsa.mjs" target="_blank" rel="noreferrer">
+            Read verifier source
           </a>
         </div>
         <pre>

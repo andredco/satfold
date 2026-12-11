@@ -31,8 +31,9 @@ export function mountMainnetInscription(container, { content, signature, verifyH
     const filename = 'satfold-' + digest.slice(0, 12) + '.json';
     container.innerHTML = `<section class="mn-inscription" aria-label="Publish the Bitcoin genesis inscription">
       <h3>Inscribe the launch on Bitcoin</h3>
-      <p>Download the launch file and use a funded mainnet ord wallet. Run the commands in the folder containing the file. Keep your wallet keys on your device.</p>
-      <div class="mn-actions"><button type="button" class="btn primary" data-file>Download genesis file</button>
+      <p>Use a funded mainnet ord wallet. Run the preparation command in your wallet folder to write the exact launch bytes, then preview the fees.</p>
+      <details><summary>Prepare the registration in your wallet folder</summary>
+      <pre class="mn-hash"><code data-prepare></code></pre><button type="button" class="btn secondary" data-copy="prepare">Copy preparation command</button></details><div class="mn-actions">
       <a class="text-link" href="https://docs.ordinals.com/guides/wallet.html" target="_blank" rel="noopener">Set up an ord wallet</a></div>
       <dl class="mn-details"><div><dt>File</dt><dd data-name></dd></div><div><dt>SHA-256</dt><dd data-sha></dd></div>
       <div><dt>Inscription type</dt><dd>application/json</dd></div></dl>
@@ -54,12 +55,10 @@ export function mountMainnetInscription(container, { content, signature, verifyH
     const get = name => container.querySelector('[data-' + name + ']');
     get('name').textContent = filename + ' · ' + bytes.length.toLocaleString('en-US') + ' bytes';
     get('sha').textContent = digest;
-    get('file').addEventListener('click', () => {
-      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/json' }));
-      const link = document.createElement('a');
-      link.href = url; link.download = filename; link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }, { signal });
+    const encoded = btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
+    // Only base64 and a digest-derived filename enter this shell command. Exclusive
+    // creation protects an existing registration in the wallet's working directory.
+    get('prepare').textContent = `node -e "require('node:fs').writeFileSync('${filename}',Buffer.from('${encoded}','base64'),{flag:'wx'})"`;
     get('fee').addEventListener('input', () => {
       const field = get('fee');
       const rate = feeRate(field.value.trim());

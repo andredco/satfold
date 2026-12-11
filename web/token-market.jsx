@@ -1,6 +1,6 @@
 import { DeliveryTrade } from './bitcoin-market.jsx';
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { useLookup, Fields, Export, decimal } from './proof-controls.jsx';
+import { useLookup, Fields, RecordView, decimal } from './proof-controls.jsx';
 import { SharedChart } from './shared-chart.jsx';
 import { BuyRoutes } from './buy-routes.jsx';
 import { ChainSupply, bitcoinLinks } from './chain-supply.jsx';
@@ -304,9 +304,9 @@ function ChainProof({ entry, market, example }) {
           </p>
         </div>
         {verified && (
-          <Export data={signature.proof} file={entry.symbol + '-genesis-attestation.json'}>
-            Proof ↓
-          </Export>
+          <RecordView data={signature.proof}>
+            View proof
+          </RecordView>
         )}
       </div>
       {verified && (
@@ -341,9 +341,9 @@ function ChainProof({ entry, market, example }) {
         <a
           className="sf-method-link"
           href={new URL('evidence/market-swap-simulation.json', document.baseURI).href}
-          download
+          target="_blank" rel="noreferrer"
         >
-          Download unsigned pool swap simulation ↓
+          View unsigned pool swap simulation ↗
         </a>
       )}
       {market && (

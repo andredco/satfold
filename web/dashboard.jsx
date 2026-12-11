@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { MAINNET_SUPPLY } from '../mainnet/preset.mjs';
-import { BRAND } from './brand.mjs';
+import bitcoinMark from './assets/chains/bitcoin.svg';
+import solanaMark from './assets/chains/solana.svg';
 import { AllocationMerge } from './allocation-merge.jsx';
 import { LaunchRegistry } from './launch-registry.jsx';
 
@@ -78,17 +79,9 @@ function Icon({ name, size = 18 }) {
 }
 
 function Coin({ chain }) {
-  if (chain === 'btc')
-    return (
-      <span aria-hidden="true" className="ws-coin ws-btc">
-        <b>₿</b>
-      </span>
-    );
   return (
-    <span aria-hidden="true" className="ws-coin ws-sol">
-      <i />
-      <i />
-      <i />
+    <span className={'sf-chain-icon sf-icon-' + chain}>
+      <img src={chain === 'btc' ? bitcoinMark : solanaMark} width="22" height="22" alt="" />
     </span>
   );
 }
@@ -99,7 +92,7 @@ function AllocationFigure() {
     <section className="sf-allocation" aria-labelledby="supply-title">
       <div className="sf-instrument-title">
         <h2 id="supply-title">
-          <Icon name="layers" size={16} /> 1 billion tokens at launch
+          Supply at launch
         </h2>
         <div className="ws-switch" role="group" aria-label="Allocation display">
           {['Tokens', 'Share'].map((item) => (
@@ -110,20 +103,15 @@ function AllocationFigure() {
         </div>
       </div>
       <div className="sf-stage">
-        <span className="sf-stage-reticle sf-reticle-tl" aria-hidden="true" />
-        <span className="sf-stage-reticle sf-reticle-br" aria-hidden="true" />
         <AllocationMerge />
       </div>
       <div className="sf-allocations">
         {allocations.map(({ name, asset, value }) => (
           <div className={'sf-allocation-side sf-side-' + asset} key={asset}>
-            <div>
-              <Coin chain={asset} />
-              <strong key={mode}>
-                {mode === 'Tokens' ? compact.format(value) : Number((value * 100n) / cap) + '%'}
-              </strong>
-            </div>
-            <span>{name}</span>
+            <div className="sf-chain-caption"><Coin chain={asset} /><span>{name}</span></div>
+            <strong key={mode}>
+              {mode === 'Tokens' ? compact.format(value) : Number((value * 100n) / cap) + '%'}
+            </strong>
           </div>
         ))}
       </div>
@@ -146,14 +134,10 @@ function HomeHero() {
     <header className="sf-hero">
       <div className="sf-hero-copy">
         <h1>
-          Launch across
-          <span>
-            Bitcoin <i>&amp;</i> Solana.
-          </span>
+          Launch a token on <span>Bitcoin and Solana.</span>
         </h1>
         <p>
-          {BRAND} launches one token across two chains. Bitcoin records 500 million units in an inscription.
-          The other 500 million start in a WBTC market on Solana, where trades set the chart price.
+          One billion tokens, split equally. Hold your share on Bitcoin or trade on Solana in a market priced in wrapped bitcoin.
         </p>
         <div className="sf-hero-actions">
           <a className="sf-primary" href="#/mainnet">

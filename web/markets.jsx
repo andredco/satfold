@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { LaunchRegistry } from './launch-registry.jsx';
-import { useLookup, Notice, Fields, External, Export, Panel, Heading, decimal } from './proof-controls.jsx';
+import { useLookup, Notice, Fields, External, RecordView, Panel, Heading, decimal } from './proof-controls.jsx';
 const marketExample = 'GkqdcT3tukS2F4jnx66M7TYi6dB8GwBCEtra3RUiYedn';
 const account = (address) => 'https://explorer.solana.com/address/' + address;
 function Quote({ pool }) {
@@ -63,9 +63,9 @@ function Pool({ p }) {
       />
       <div className="mn-actions">
         <External href={account(p.pool)}>Pool account</External>
-        <Export file="meteora-mainnet-pool.json" data={p}>
-          Download account evidence
-        </Export>
+        <RecordView data={p}>
+          View account evidence
+        </RecordView>
       </div>
       {p.wbtcPair && !p.isMigrated && <Quote pool={p.pool} />}
     </div>

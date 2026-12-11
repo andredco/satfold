@@ -141,6 +141,14 @@ const lookups = (await Promise.all(lookupKeys.map((key) => conn.getAddressLookup
   .filter(Boolean);
 const tx = new VersionedTransaction(msg.compileToV0Message(lookups));
 assert.ok(tx.serialize().length <= 1232, 'Combined packet exceeds 1,232 bytes: ' + tx.serialize().length);
+const [setupFee, launchFee, combinedFee] = await Promise.all(
+  [setup.compileMessage(), publish.compileMessage(), tx.message].map(message =>
+    conn.getFeeForMessage(message, 'confirmed').then(result => {
+      assert.ok(Number.isSafeInteger(result.value) && result.value > 0, 'RPC could not price the message.');
+      return result.value;
+    }),
+  ),
+);
 const pool = new PublicKey(launch.pool),
   vault = deriveDbcTokenVaultAddress(pool, mint);
 const addresses = [config, mint, pool, vault, payer, new PublicKey(MAINNET.wbtcMint)].map((k) =>
@@ -160,6 +168,10 @@ const sim = await conn.simulateTransaction(tx, {
 });
 assert.equal(sim.value.err, null, JSON.stringify(sim.value.logs));
 const [c, m, p, v, after, quoteAccount, receiver, source] = sim.value.accounts.map(readAccount);
+const combinedDebit = balance.value - after.lamports;
+const configDebit = configAccount.lamports + setupFee;
+const issuanceDebit = combinedDebit - combinedFee - configAccount.lamports + launchFee;
+assert.ok(issuanceDebit >= launchFee, 'RPC reported an inconsistent simulated wallet debit.');
 const verifiedConfig = decodeConfigProof(client, config, c, sim.context.slot);
 const wrappedBitcoin = unpackMint(new PublicKey(MAINNET.wbtcMint), quoteAccount, TOKEN_PROGRAM_ID);
 assert.ok(wrappedBitcoin.isInitialized && wrappedBitcoin.decimals === 8);
@@ -226,7 +238,14 @@ console.log(
       poolCreationFeeLamports: proof.poolCreationFeeLamports,
       creatorSharePercent: proof.creatorTradingFeePercentage,
       feeClaimer: proof.feeClaimer,
-      simulatedDebitLamports: balance.value - after.lamports,
+      simulatedDebitLamports: combinedDebit,
+      separateTransactionEstimateLamports: {
+        oneReusableFeeTier: configDebit,
+        feeTierNetworkFee: setupFee,
+        eachNewToken: issuanceDebit,
+        tokenNetworkFee: launchFee,
+        firstTierAndToken: configDebit + issuanceDebit,
+      },
       computeUnits: sim.value.unitsConsumed,
       wireBytes: tx.serialize().length,
       lookupTables: lookups.map((t) => t.key.toBase58()),

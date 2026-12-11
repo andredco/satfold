@@ -7,6 +7,7 @@ import mark from './assets/mark.svg';
 import { WalletConnect } from './wallet-connect.jsx';
 import './style.css';
 import './mainnet.css';
+import './record-view.css';
 import './workspace.css';
 import './satfold.css';
 
@@ -30,7 +31,6 @@ const titles = {
   token: 'Token market',
   terminal: 'Bitcoin terminal',
   docs: 'Technical guide',
-  operator: 'Operator setup',
   protocol: 'Protocol earnings',
   'mainnet-proof': 'Verify a launch',
   quantum: 'Signature lab',
@@ -53,7 +53,6 @@ function Workspace() {
   }
   const active =
     {
-      operator: 'mainnet',
       quantum: 'docs',
       'bitcoin-receipt': 'docs',
       token: 'markets',
@@ -145,7 +144,6 @@ function Workspace() {
           </span>
           <div className="ws-footlinks">
             <a href="#/docs">Docs</a>
-            <a href="#/operator">Operator setup</a>
             <a href="#/mainnet-proof">Verify a launch</a>
             <a href="#/quantum">Signature lab</a>
             <a href="https://github.com/andredco/satfold" target="_blank" rel="noreferrer">

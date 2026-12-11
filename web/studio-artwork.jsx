@@ -1,5 +1,6 @@
+import { inspectRecord } from './record-view.mjs';
 import React, { useState } from 'react';
-import { artworkBase64, downloadFile } from './launch-draft.mjs';
+import { artworkBase64 } from './launch-draft.mjs';
 import { checkHostedMetadata, makeMetadata } from '../mainnet/token-metadata.mjs';
 const endpoint = () => new URL('api/mainnet/token-media', document.baseURI);
 
@@ -73,9 +74,6 @@ export function PublishArtwork({ draft, art, service, savedUri, onPublished }) {
         </p>
         {art && (
           <>
-            <button type="button" className="mn-link" onClick={() => downloadFile(art.name, art)}>
-              Save artwork
-            </button>
             <label>
               Public artwork URL
               <input
@@ -93,11 +91,11 @@ export function PublishArtwork({ draft, art, service, savedUri, onPublished }) {
           disabled={!!busy || (art && !image.trim())}
           onClick={() =>
             task('export', async () => {
-              downloadFile(draft.symbol + '-metadata.json', makeMetadata({ ...draft, image: image.trim() }));
+              await inspectRecord('Token metadata', makeMetadata({ ...draft, image: image.trim() }));
             })
           }
         >
-          Download metadata JSON
+          View metadata JSON
         </button>
         <label>
           Public metadata URL

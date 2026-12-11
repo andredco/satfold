@@ -5,7 +5,7 @@ This opt-in profile creates a native Bitcoin inventory for the 500,000,000 Bitco
 ## Prepare the mint
 
 1. In Launch, enter the token details and keep **Native Bitcoin trading** selected under **Bitcoin launch mode**. Select **Review launch**, then **Reserve token mint**.
-2. Download the **private mint backup** and your launch draft. Keep the private key offline. To resume on another browser, import the same public draft first, then restore its private mint backup.
+2. Choose **Back up mint key** and store the exact private record in encrypted storage. Keep the **Draft recovery** record with it. On another browser, open **Launch recovery → Restore a draft record**, paste the draft, then restore the mint key.
 3. Enter a mainnet Bitcoin SegWit v0 P2WPKH or Taproot P2TR receiving address you control. Open **Prepare anchor instructions** and save the public plan. Make sure the selected Solana fee preset is available before paying the Bitcoin funding fee.
 
 ## Fund the inventory with Bitcoin Core

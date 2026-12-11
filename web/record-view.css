@@ -1,0 +1,23 @@
+.sf-record-dialog {
+  color-scheme: light;
+  width: min(35rem, calc(100% - 2rem));
+  max-height: 85dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: clamp(1.15rem, 4vw, 1.75rem);
+  color: #21221f;
+  background: #fff;
+  border: 1px solid #dfdfd8;
+  border-radius: 16px;
+  box-shadow: 0 20px 80px #0008;
+  font-family: inherit;
+}
+.sf-record-dialog::backdrop { background: #17181288; }
+.sf-record-dialog h2 { margin: 0; font-size: 1.3rem; }
+.sf-record-dialog p { margin: .65rem 0 1rem; color: #686963; font-size: .9rem; line-height: 1.5; }
+.sf-record-dialog textarea { width: 100%; height: min(28vh, 16rem); box-sizing: border-box; padding: .8rem; background: #f7f7f3; color: #282923; border: 1px solid #d8d8d2; border-radius: .5rem; font: inherit; font-size: .82rem; line-height: 1.6; resize: vertical; }
+.sf-record-dialog div { display: flex; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+.sf-record-dialog button { font: inherit; font-size: .88rem; font-weight: 600; border: 1px solid #d8d8d2; border-radius: .55rem; background: #f4f4ee; color: inherit; padding: .55rem .85rem; cursor: pointer; }
+.sf-record-dialog button:last-child { color: #fff; border-color: #282921; background: #282921; }
+.sf-record-dialog :focus-visible { outline: 2px solid #ffc989; outline-offset: 2px; }
+.sf-record-dialog [role=status]:empty { display: none; }

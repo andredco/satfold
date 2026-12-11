@@ -456,7 +456,7 @@ function Proofs() {
       <h2>Sign the Bitcoin transactions after publication</h2>
       <p>
         The commit and reveal get their final transaction IDs once signed. The launch owner can then create a
-        separate, downloadable receipt with one ML-DSA-44 signature for each Bitcoin transaction. It binds the
+        separate public receipt with one ML-DSA-44 signature for each Bitcoin transaction. It binds the
         exact serialized bytes, including the witnesses, to the same genesis and Solana issuance. A buyer can
         verify the receipt and compare it against Bitcoin mainnet.
       </p>
@@ -568,12 +568,6 @@ export default function Docs({ topic }) {
             </a>
           ))}
         </nav>
-        <a
-          className="doc-source"
-          href="https://github.com/andredco/satfold/archive/refs/heads/main.zip"
-        >
-          Download source ↓
-        </a>
       </aside>
       <article className="doc-body">
         <header>

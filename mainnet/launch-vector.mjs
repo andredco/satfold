@@ -1,4 +1,4 @@
-// Offline verifier for the downloadable regtest demonstration.
+// Offline verifier for the regtest demonstration.
 import { Buffer } from 'buffer';
 import { Block, Transaction as BitcoinTransaction, script } from 'bitcoinjs-lib';
 import { Transaction as SolanaTransaction } from '@solana/web3.js';
@@ -24,7 +24,7 @@ export function verifyGenesisVector(vector) {
     check(
       Object.keys(vector.proof).length === Object.keys(attestation.proof).length &&
         Object.entries(attestation.proof).every(([key, value]) => vector.proof[key] === value),
-      'Downloadable signature proof differs from the attested inscription.',
+      'Signature proof differs from the attested inscription.',
     );
   }
   check(

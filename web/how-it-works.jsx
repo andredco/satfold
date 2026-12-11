@@ -124,8 +124,8 @@ function BitcoinSettlementProof() {
           </ol>
         </div>
       )}
-      <a href={file} download>
-        Download transactions and blocks ↓
+      <a href={file} target="_blank" rel="noreferrer">
+        View transactions and blocks ↗
       </a>
     </section>
   );
@@ -204,8 +204,8 @@ export function HowItWorks() {
             ['creator-sol-first-buy-simulation.json', 'Creator first buy'],
             ['bitcoin-funding-quote.json', 'BTC funding quote'],
           ].map(([file, label]) => (
-            <a key={file} href={new URL('evidence/' + file, document.baseURI).href} download>
-              {label} ↓
+            <a key={file} href={new URL('evidence/' + file, document.baseURI).href} target="_blank" rel="noreferrer">
+              {label} ↗
             </a>
           ))}
         </div>

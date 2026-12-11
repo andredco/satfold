@@ -3,8 +3,8 @@ import React, { useEffect, useRef, useState } from 'react';
 const tau = Math.PI * 2;
 const halfPi = Math.PI / 2;
 const colors = [
-  { side: -1, front: '#5c3522', back: '#99572c', rim: '#ffd3a0', surface: ['#7b401e', '#de934e', '#f6ab6b', '#aa5d31', '#62452e'] },
-  { side: 1, front: '#413052', back: '#7853a6', rim: '#ead8ff', surface: ['#463054', '#9671cc', '#c49aea', '#9974c5', '#553f65'] },
+  { side: -1, front: '#754325', back: '#a8632e', rim: '#ffd4ad', surface: ['#965122', '#efa357', '#ffc185', '#c07548', '#755038'] },
+  { side: 1, front: '#593e70', back: '#8260a2', rim: '#f0ddff', surface: ['#583d71', '#ae86dc', '#d9b3fc', '#ab82d1', '#725780'] },
 ];
 
 // A projected hemisphere is convex. Its silhouette clips the metallic fill and the cut face.
@@ -119,14 +119,14 @@ function draw(context, width, height, seconds) {
         return path;
       }
       const face = ring(1);
-      context.fillStyle = side < 0 ? '#7d4a28' : '#795d99';
+      context.fillStyle = side < 0 ? '#a36a3b' : '#8c6eaa';
       context.fill(face);
       context.lineWidth = 1.4;
       context.strokeStyle = rim;
       context.stroke(face);
       context.lineWidth = .7;
       context.globalAlpha = .55;
-      for (const fraction of [.9, .84, .7, .65, .50, .45, .3]) context.stroke(ring(fraction));
+      for (const fraction of [.86, .62, .34]) context.stroke(ring(fraction));
       context.globalAlpha = 1;
     }
   }

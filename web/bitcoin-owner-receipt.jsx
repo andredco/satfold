@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Export, useLookup } from './proof-controls.jsx';
+import { RecordView, useLookup } from './proof-controls.jsx';
 import './bitcoin-owner-receipt.css';
 
 const format = 'satfold/bitcoin-owner-receipt/1';
@@ -59,9 +59,9 @@ function PublicActions({ receipt }) {
   const [message, setMessage] = useState('');
   async function copy() {
     try { await navigator.clipboard.writeText(JSON.stringify(receipt, null, 2)); setMessage('Public receipt copied.'); }
-    catch { setMessage('Clipboard unavailable. Use Download public receipt.'); }
+    catch { setMessage('Clipboard unavailable. Open the public receipt to select its text.'); }
   }
-  return <div className="br-actions"><Export file={'satfold-bitcoin-'+receipt.inscriptionId+'.json'} data={receipt}>Download public receipt ↓</Export>
+  return <div className="br-actions"><RecordView data={receipt}>View public receipt</RecordView>
     <button type="button" className="br-secondary" onClick={copy}>Copy JSON</button><span role="status">{message}</span></div>;
 }
 
@@ -140,14 +140,16 @@ function CheckReceipt({ initial }) {
 
 function SignStep({ live }) {
   const keyInput = useRef(null);
+  const pastedKey = useRef(null);
   const [selected,setSelected] = useState(false);
   const job = useLookup();
   function sign() {
-    const keyFile = keyInput.current?.files?.[0];
+    const keyFile = keyInput.current?.files?.[0] || new Blob([pastedKey.current?.value || '']);
+    if (pastedKey.current) pastedKey.current.value='';
     if (keyInput.current) keyInput.current.value='';
     setSelected(false);
     job.run(async signal => {
-      if (!keyFile || !keyFile.size || keyFile.size > 4096) throw Error('Select the mainnet owner PEM downloaded during this launch (up to 4 KiB).');
+      if (!keyFile || !keyFile.size || keyFile.size > 4096) throw Error('Select the mainnet owner PEM saved during this launch (up to 4 KiB).');
       const api = await receiptApi();
       const bytes = new Uint8Array(await keyFile.arrayBuffer());
       try {
@@ -164,7 +166,8 @@ function SignStep({ live }) {
     <TxCards evidence={job.value?.evidence || live.evidence} signed={Boolean(job.value)}/>
     {job.value ? <PublicActions receipt={job.value.receipt}/> : <>
       <p>Choose the owner PEM saved during launch. This local action attests the exact historical transactions and produces a shareable receipt. Your key stays on this device.</p>
-      <label className="br-key">Launch ownership key <input ref={keyInput} type="file" accept=".pem,application/x-pem-file" onChange={e=>setSelected(Boolean(e.target.files?.[0]))}/></label>
+      <label className="br-key">Launch ownership key <input ref={keyInput} type="file" accept=".pem,application/x-pem-file" onChange={e=>{pastedKey.current.value=''; setSelected(Boolean(e.target.files?.[0]));}}/></label>
+      <details><summary>Paste the ownership key instead</summary><label className="br-key">Owner PEM<textarea ref={pastedKey} autoComplete="off" spellCheck={false} maxLength={4096} onChange={e=>{keyInput.current.value=''; setSelected(Boolean(e.target.value.trim()));}}/></label></details>
       <div className="br-actions"><button type="button" className="br-primary" disabled={!selected||job.busy} onClick={sign}>{job.busy?'Signing locally…':'Sign and create public receipt'}</button></div>
       {job.error && <p role="status" className="br-error">{job.error}</p>}
     </>}

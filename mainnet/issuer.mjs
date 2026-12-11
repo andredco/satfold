@@ -327,7 +327,7 @@ export async function sendReceipt(receipt) {
     template &&
       template.config === receipt.manifest.config &&
       template.configHash === receipt.manifest.configHash,
-    'The operator has not enabled this reviewed mainnet template.',
+    'This fee configuration is not available for launches yet.',
   );
   const current = await inspectReceipt(receipt);
   if (current.state !== 'unconfirmed') return current;

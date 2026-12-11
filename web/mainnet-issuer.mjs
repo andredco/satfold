@@ -1,3 +1,4 @@
+import { inspectRecord } from './record-view.mjs';
 import { findFunding } from '../mainnet/creator-first-buy.mjs';
 
 const signatureUrl = (signature) => 'https://explorer.solana.com/tx/' + encodeURIComponent(signature);
@@ -24,14 +25,6 @@ function details(pairs) {
       .join('') +
     '</dl>'
   );
-}
-function download(name, body, type) {
-  const url = URL.createObjectURL(new Blob([body], { type }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 function mount(container) {
   panelMounts.get(container)?.();
@@ -116,10 +109,10 @@ async function paintReceipt(
     ${receipt.firstBuyFunding ? '<a class="mn-link" rel="noopener" target="_blank" href="'+signatureUrl(receipt.firstBuyFunding.conversionSignature)+'">View SOL conversion</a>' : ''}
     ${!closed ? '<button type="button" class="btn secondary" data-poll>Check finality</button>' : ''}
     ${result.state === 'unconfirmed' && api.canSubmitReceipt(receipt) ? '<button type="button" class="btn primary" data-send>Submit this signed transaction</button>' : ''}
-    <button type="button" class="mn-link" data-save-receipt>Download signed recovery file</button></div><p class="mn-feedback" role="status" data-issue-message></p>
+    <button type="button" class="mn-link" data-save-receipt>View signed recovery record</button></div><p class="mn-feedback" role="status" data-issue-message></p>
     <section data-inscribe></section>`;
   view.action('[data-save-receipt]', () =>
-    download('satfold-signed-launch.json', JSON.stringify(receipt, null, 2), 'application/json'),
+    inspectRecord('Signed launch recovery record', receipt),
   );
   view.action('[data-poll]', async () =>
     paintReceipt(container, view, receipt, await api.inspectReceipt(receipt)),
@@ -147,6 +140,7 @@ export function mountMainnetRecovery(container) {
     const funding = findFunding();
     container.innerHTML = `<h3>Resume a signed launch</h3>${rows.length ? '<label>Signed issue<select data-resume-choice>' + rows.map((r, i) => '<option value="' + i + '">' + html(r.manifest.name + ' · ' + r.signature.slice(0, 12) + '…') + '</option>').join('') + '</select></label><button type="button" class="btn secondary" data-resume>Read finalized status</button>' : '<p>This browser has no saved launch receipts.</p>'}
     <label>Import a signed launch receipt<input type="file" data-import accept="application/json,.json"></label>
+    <details><summary>Paste a recovery record</summary><label>Signed launch JSON<textarea data-pasted-receipt maxlength="18000" spellcheck="false"></textarea></label></details>
     <button type="button" class="btn secondary" data-read>Inspect receipt</button><p role="status" data-issue-message></p>`;
     if(funding.length) {
       const section=document.createElement('section');
@@ -161,8 +155,8 @@ export function mountMainnetRecovery(container) {
       show(rows[Number(container.querySelector('[data-resume-choice]').value)]),
     );
     view.action('[data-read]', async () => {
-      const f = container.querySelector('[data-import]').files[0];
-      if (!f || f.size > 18000) throw Error('Select a signed Satfold JSON receipt under 18 KB.');
+      const f = container.querySelector('[data-import]').files[0] || new Blob([container.querySelector('[data-pasted-receipt]').value]);
+      if (!f.size || f.size > 18000) throw Error('Select a signed Satfold JSON receipt under 18 KB.');
       await show(JSON.parse(await f.text()));
     });
   })().catch((e) => {
@@ -191,22 +185,21 @@ export function mountMainnetIssuer(container, input, template) {
       ['Issuing wallet', wallet.publicKey.toBase58()],
       ['Ownership-key fingerprint', keys.ownerFingerprint],
     ])}
-    <button type="button" class="btn secondary" data-backup>Download private key</button>
+    <button type="button" class="btn secondary" data-backup>Back up ownership key</button>
     <label class="ack"><input type="checkbox" data-saved disabled> I saved the private key securely.</label>
-    ${generated.uri === null ? '<p>Your website requires more metadata bytes than fit on-chain. Host this metadata JSON, then enter its public HTTPS URL.</p><button type="button" class="mn-link" data-meta>Download metadata JSON</button><label>Hosted token metadata URI<input type="url" data-uri></label>' : ''}
+    ${generated.uri === null ? '<p>Your website requires more metadata bytes than fit on-chain. Host this metadata JSON, then enter its public HTTPS URL.</p><button type="button" class="mn-link" data-meta>View metadata JSON</button><label>Hosted token metadata URI<input type="url" data-uri></label>' : ''}
     ${(Number(input.firstBuySol) > 0 || Number(input.firstBuyWbtc) > 0) ? '<label>Maximum Meteora first-buy slippage (percent)<input data-slippage value="0.5" required inputmode="decimal"></label>' : ''}
     <div class="mn-actions"><button type="button" class="btn primary" data-review disabled>Simulate and review costs</button></div><p role="status" data-issue-message></p>`;
     const ack = container.querySelector('[data-saved]'),
       review = container.querySelector('[data-review]');
-    view.action('[data-backup]', () => {
-      download(input.symbol + '-mainnet-owner.pem', keys.ownerBackup, 'application/x-pem-file');
-      ack.disabled = false;
+    view.action('[data-backup]', async () => {
+      if (await inspectRecord('Private ownership key', keys.ownerBackup, { privateBackup: true })) ack.disabled = false;
     });
     ack.onchange = () => {
       review.disabled = !ack.checked;
     };
     view.action('[data-meta]', () =>
-      download(input.symbol + '-metadata.json', generated.json, 'application/json'),
+      inspectRecord('Token metadata', generated.json),
     );
     view.action('[data-review]', async () => {
       if (!ack.checked) throw Error('Save the Bitcoin ownership key before reviewing the issue.');
@@ -266,10 +259,10 @@ export function mountMainnetIssuer(container, input, template) {
     ])}
     ${draft.firstBuyFunding ? '<a class="mn-link" rel="noopener" target="_blank" href="'+signatureUrl(draft.firstBuyFunding.conversionSignature)+'">View finalized SOL conversion ↗</a>' : ''}
     <p>Your wallet approves the reviewed Solana transaction. Bitcoin inscription fees are paid separately.</p>
-    <div class="mn-actions"><button type="button" class="btn primary" data-sign>Sign and submit on mainnet</button><button type="button" class="btn secondary" data-refresh>Refresh review</button><button type="button" class="mn-link" data-unsigned>Download unsigned transaction</button></div><p role="status" data-issue-message></p>`;
+    <div class="mn-actions"><button type="button" class="btn primary" data-sign>Sign and submit on mainnet</button><button type="button" class="btn secondary" data-refresh>Refresh review</button><button type="button" class="mn-link" data-unsigned>Inspect unsigned transaction</button></div><p role="status" data-issue-message></p>`;
     view.action('[data-unsigned]', () =>
-      download(
-        m.symbol + '-unsigned-mainnet.json',
+      inspectRecord(
+        'Unsigned Solana transaction',
         JSON.stringify(
           {
             encoding: 'base64',
@@ -284,7 +277,6 @@ export function mountMainnetIssuer(container, input, template) {
           null,
           2,
         ),
-        'application/json',
       ),
     );
     view.action('[data-refresh]', () => backup());

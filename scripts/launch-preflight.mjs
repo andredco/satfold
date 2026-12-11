@@ -18,6 +18,7 @@ import { verifyGenesisVector, VECTOR_SCOPE } from '../mainnet/launch-vector.mjs'
 import { EXAMPLE_POOL, EXAMPLE_MINT } from '../mainnet/market-history.mjs';
 
 import { checkReleasePin } from '../mainnet/release-pin.mjs';
+import { publicOrigin } from '../server/shared-origin.mjs';
 export { checkReleasePin };
 
 const defaultOrigin = 'http://127.0.0.1:5174';
@@ -191,11 +192,13 @@ async function main() {
       help: { type: 'boolean' },
       origin: { type: 'string', default: defaultOrigin },
       inscription: { type: 'string' },
+      'require-public': { type: 'boolean' },
+      'require-native-launch': { type: 'boolean' },
     },
   });
   if (values.help) {
     console.log(
-      'npm run mainnet:preflight -- [--origin http://127.0.0.1:5174] [--inscription <txid>i0] [--json]',
+      'npm run mainnet:preflight -- [--origin URL] [--inscription <txid>i0] [--require-native-launch] [--require-public] [--json]',
     );
     return;
   }
@@ -219,6 +222,16 @@ async function main() {
       'Expected a Bitcoin genesis inscription ID ending in i0.',
     );
   const checks = [];
+  if (values['require-public']) {
+    try {
+      publicOrigin(origin.origin);
+    } catch {
+      checks.push({
+        name: 'Public HTTPS origin', required: true, status: 'blocked',
+        summary: 'Supply the live public HTTPS origin with --origin to check its hosted directory and Bitcoin order book.',
+      });
+    }
+  }
   async function run(name, required, fn) {
     try {
       return { name, required, status: 'pass', ...(await fn()) };
@@ -321,24 +334,42 @@ async function main() {
           r.checks?.find((check) => check.status !== 'passed')?.detail ||
             'The supplied receipt did not verify an owner-attested Satfold launch.',
         );
+        if (values['require-native-launch']) {
+          assert(r.manifest.protocol === INVENTORY_PROFILE && r.inventory,
+            'A confirmed v3 launch with a verified Bitcoin inventory is required.');
+          if (origin.protocol === 'https:') {
+            const orders = new URL('/api/mainnet/bitcoin-orders', origin);
+            orders.searchParams.set('mint', r.manifest.mint);
+            const response = await fetch(orders, { signal: timeout(), redirect: 'error' });
+            assert(response.ok && Array.isArray(await response.json()),
+              'The public order book has not admitted the verified mint.');
+          }
+        }
         return {
           summary: 'Confirmed Bitcoin inscription and finalized Solana issuance verified.',
           inscriptionId: id,
           signature: r.signature,
           slot: r.solanaSlot,
+          profile: r.manifest.protocol,
         };
       }),
     );
   } else
     checks.push({
       name: 'Confirmed launch receipt',
-      required: false,
-      status: 'unavailable',
+      required: !!values['require-native-launch'],
+      status: values['require-native-launch'] ? 'blocked' : 'unavailable',
       summary:
         'No Bitcoin inscription ID is bundled in the release directory. Supply --inscription to verify a funded mainnet launch.',
     });
   const ready = checks.every((c) => !c.required || c.status === 'pass');
-  const report = { checkedAt: new Date().toISOString(), ready, origin: origin.origin, checks };
+  const report = {
+    checkedAt: new Date().toISOString(), ready, origin: origin.origin,
+    publicServiceVerified: checks.some(c => c.name === 'Public shared service' && c.status === 'pass'),
+    nativeLaunchVerified: checks.some(c =>
+      c.name === 'Confirmed launch receipt' && c.status === 'pass' && c.profile === INVENTORY_PROFILE),
+    checks,
+  };
   if (values.json) console.log(JSON.stringify(report, null, 2));
   else {
     console.log('Satfold mainnet preflight\n' + report.checkedAt + ' · ' + report.origin + '\n');

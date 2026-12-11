@@ -1,3 +1,4 @@
+import { inspectRecord } from './record-view.mjs';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 // A newer search wins even if the previous RPC call finishes afterwards.
@@ -47,19 +48,9 @@ export function External({ href, children }) {
     </a>
   );
 }
-export function Export({ file, data, children }) {
-  function save() {
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(data, (_key, v) => (typeof v === 'bigint' ? v.toString() : v), 2) + '\n'], {
-        type: 'application/json',
-      }),
-    );
-    const link = Object.assign(document.createElement('a'), { href: url, download: file });
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
+export function RecordView({ data, title, children }) {
   return (
-    <button className="mn-link" type="button" onClick={save}>
+    <button className="mn-link" type="button" onClick={() => inspectRecord(title || 'Transaction record', data)}>
       {children}
     </button>
   );

@@ -1,8 +1,8 @@
 @font-face {
-  font-family: 'National Park';
-  src: url('./assets/fonts/national-park-variable.woff2') format('woff2');
+  font-family: 'Geist';
+  src: url('./assets/fonts/geist-latin-variable.woff2') format('woff2');
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
 }
 :root {
@@ -17,7 +17,7 @@
   --strong-line: #505056;
   --orange: #f7931a;
   --orange-light: #ffb14f;
-  --sans: 'National Park', sans-serif;
+  --sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
   --display: var(--sans);
   --mono: var(--sans);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

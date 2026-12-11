@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { decimal, Export } from './proof-controls.jsx';
+import { decimal, RecordView } from './proof-controls.jsx';
 import { parseBitcoinCommand, terminalCommands } from '../mainnet/bitcoin-terminal-commands.mjs';
 import './bitcoin-terminal.css';
 
@@ -165,7 +165,7 @@ function ChainRecord({ record, run, command }) {
       ))}
       {record.requestedIndex == null && inscriptions.length > shown.length && (
         <p>
-          Showing {shown.length} of {number(inscriptions.length)} inscriptions. Download the record for the
+          Showing {shown.length} of {number(inscriptions.length)} inscriptions. Open the record for the
           complete index.
         </p>
       )}
@@ -185,12 +185,10 @@ function ChainRecord({ record, run, command }) {
         <a href={record.explorerUrl} target="_blank" rel="noreferrer">
           Explorer ↗
         </a>
-        <Export
-          file={'satfold-bitcoin-' + (record.txid || record.blockHash) + '.json'}
-          data={tx ? { ...record, inscriptions } : record}
+        <RecordView data={tx ? { ...record, inscriptions } : record}
         >
-          Export evidence ↓
-        </Export>
+          View evidence
+        </RecordView>
       </RecordLinks>
     </>
   );
@@ -298,9 +296,9 @@ function Output({ item, run }) {
             {result.ok && result.directoryEligible && (
               <a href={'#/token/' + result.inscriptionId}>Open market →</a>
             )}
-            <Export file="satfold-registration.json" data={result}>
-              Export evidence ↓
-            </Export>
+            <RecordView data={result}>
+              View evidence
+            </RecordView>
           </RecordLinks>
         </>
       );

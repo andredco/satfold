@@ -2,7 +2,7 @@ import React, { lazy, Suspense, useEffect } from 'react';
 import { BitcoinTerminal } from './bitcoin-terminal.jsx';
 import { ChainSupply, bitcoinLinks } from './chain-supply.jsx';
 import { Markets } from './markets.jsx';
-import { useLookup, Notice, Export, Panel, Heading } from './proof-controls.jsx';
+import { useLookup, Notice, RecordView, Panel, Heading } from './proof-controls.jsx';
 const LaunchStudio = lazy(() => import('./launch-studio.jsx').then((m) => ({ default: m.LaunchStudio })));
 
 const TokenMarket = lazy(() =>
@@ -11,8 +11,6 @@ const TokenMarket = lazy(() =>
 const ProtocolRevenue = lazy(() =>
   import('./protocol-revenue.jsx').then((m) => ({ default: m.ProtocolRevenue })),
 );
-const Operator = lazy(() => import('../mainnet/OperatorPanel.jsx'));
-const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 function launchIdFromInput(input) {
   let value = input.trim();
   if (/^https?:/i.test(value)) {
@@ -184,9 +182,9 @@ function Verification({ initial }) {
                     </a>
                   </p>
                 )}
-                <Export file="satfold-mainnet-verification.json" data={r}>
-                  Download findings
-                </Export>
+                <RecordView data={r}>
+                  View verification record
+                </RecordView>
               </details>
             </div>
           )}
@@ -223,13 +221,7 @@ export function MainnetWorkspace({ route, initial }) {
     terminal: <BitcoinTerminal initial={initial} />,
     markets: <Markets initial={initial} />,
     'mainnet-proof': <Verification initial={initial} />,
-    operator: loopback ? (
-      <Suspense fallback={<p role="status">Loading operator setup…</p>}>
-        <Operator />
-      </Suspense>
-    ) : (
-      <p>Open operator setup on localhost.</p>
-    ),
+
   };
   return views[route];
 }

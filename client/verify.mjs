@@ -258,7 +258,7 @@ export async function verifyExample(summaryUrl, onProgress = () => {}) {
   const url = new URL(summaryUrl, location.href);
   async function load(path) {
     const response = await fetch(path, { cache: 'no-cache' });
-    if (!response.ok) throw Error('Evidence download failed (' + response.status + ').');
+    if (!response.ok) throw Error('Could not read the evidence (' + response.status + ').');
     return response.json();
   }
   onProgress('Reading the issue manifest…');

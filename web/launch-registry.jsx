@@ -468,7 +468,7 @@ export function LaunchRegistry({ expanded = false }) {
                     ? 'No launches match your search.'
                     : partial
                       ? 'Some launch records are unavailable.'
-                      : 'The first launch starts here.'}
+                      : 'No verified launches yet.'}
               </strong>
               {term.trim() ? (
                 <button
@@ -486,7 +486,7 @@ export function LaunchRegistry({ expanded = false }) {
                     ? 'Reading confirmations from Bitcoin and Solana.'
                     : partial
                       ? 'Refresh to check the latest verified launches.'
-                      : 'Each token appears here once its Bitcoin inscription and Solana market are confirmed.'}
+                      : 'A launch appears here once its Bitcoin registration and Solana market are confirmed.'}
                 </p>
               )}
               {preview && !partial && (
@@ -541,9 +541,6 @@ export function LaunchRegistry({ expanded = false }) {
           </div>
         )}
       </div>
-      <p className="ld-metric-note">
-        Market cap (FDV) = token price × full supply. Volume counts trades in this pool over 24 hours.
-      </p>
       <details className="ld-method">
         <summary>Market data sources</summary>
         <p>

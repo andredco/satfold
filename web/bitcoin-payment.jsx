@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { connectBitcoin, connectSolana, getWalletSnapshot } from './wallet-session.mjs';
-import { decimal, Export, useLookup } from './proof-controls.jsx';
+import { decimal, RecordView, useLookup } from './proof-controls.jsx';
 import { AmountField, SummaryRows, saved, exclusive } from './trade-controls.jsx';
 
 const funding = () => import('../mainnet/bitcoin-payment.mjs');
@@ -107,9 +107,9 @@ function BtcReceipt({ entry, receipt, store, onFunded, storageKey, onClose }) {
                   ? proof.value.confirmations + ' confirmations · inclusion verified'
                   : 'awaiting block inclusion'}
               </p>
-              <Export file="satfold-btc-payment-proof.json" data={proof.value}>
-                Save payment proof ↓
-              </Export>
+              <RecordView data={proof.value}>
+                View payment proof
+              </RecordView>
             </>
           )}
           {proof.error && (
@@ -163,9 +163,9 @@ function BtcReceipt({ entry, receipt, store, onFunded, storageKey, onClose }) {
       <button type="button" onClick={refresh} disabled={status.busy}>
         Refresh status
       </button>
-      <Export file="satfold-bitcoin-funding.json" data={receipt}>
-        Download request ↓
-      </Export>
+      <RecordView data={receipt}>
+        View request
+      </RecordView>
       {(received || done || (!receipt.started && Date.now() >= receipt.deadline)) && (
         <button type="button" onClick={onClose}>
           Archive request

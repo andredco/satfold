@@ -74,17 +74,6 @@ export async function checkedArtwork(file) {
 export async function artworkBase64(file) {
   return file ? Buffer.from(await file.arrayBuffer()).toString('base64') : null;
 }
-export function downloadFile(name, body, type) {
-  const blob =
-    body instanceof Blob
-      ? body
-      : new Blob([typeof body === 'string' ? body : JSON.stringify(body, null, 2)], {
-          type: type || 'application/json',
-        });
-  const url = URL.createObjectURL(blob);
-  Object.assign(document.createElement('a'), { href: url, download: name }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
 export async function restoreExport(file) {
   if (!file || file.size > MAX_ART_BYTES * 1.5 + 20000) throw Error('Choose a launch draft under 3.1 MB.');
   const data = JSON.parse(await file.text());

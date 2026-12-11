@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { inventoryPlan, readLaunchInventory } from '../mainnet/launch-inventory.mjs';
 import { loadInventorySetup, reserveMint, mintBackup, saveInventorySetup } from './inventory-mint.mjs';
-import { downloadFile } from './launch-draft.mjs';
+import { inspectRecord } from './record-view.mjs';
 import { connectBitcoin } from './wallet-session.mjs';
 
 export function LaunchInventory({ draft, presetActive, onVerified }) {
   const id = draft.fundingId;
+  const recoveryInput = useRef(null);
   const [record, setRecord] = useState(null),
     [controller, setController] = useState(''),
     [outpoint, setOutpoint] = useState('');
@@ -87,8 +88,7 @@ export function LaunchInventory({ draft, presetActive, onVerified }) {
       </p>
       {!presetActive && (
         <p className="ls-status">
-          This fee preset awaits activation. You can reserve the mint now. Wait to fund its Bitcoin output
-          until the preset is active.
+          You can reserve the mint now. Wait until launches open at your chosen fee before funding the Bitcoin output.
         </p>
       )}
       {!record ? (
@@ -113,6 +113,15 @@ export function LaunchInventory({ draft, presetActive, onVerified }) {
               }}
             />
           </label>
+          <details>
+            <summary>Paste a saved mint key</summary>
+            <label>Private backup JSON<textarea ref={recoveryInput} maxLength={4096} autoComplete="off" spellCheck={false}/></label>
+            <button type="button" className="ls-text" disabled={!!busy} onClick={() => task('Restoring mint', async () => {
+              const raw = recoveryInput.current.value;
+              recoveryInput.current.value = '';
+              setRecord(await reserveMint(id, JSON.parse(raw)));
+            })}>Restore mint</button>
+          </details>
         </div>
       ) : (
         <>
@@ -130,14 +139,15 @@ export function LaunchInventory({ draft, presetActive, onVerified }) {
             disabled={!!busy}
             onClick={() =>
               task('Saving backup', async () => {
-                downloadFile('satfold-private-future-mint.json', await mintBackup(id, record.mint));
+                const stored = await inspectRecord('Private mint backup', await mintBackup(id, record.mint), { privateBackup: true });
+                if (!stored) return;
                 setRecord(await saveInventorySetup(id, record.mint, { backedUp: true }));
               })
             }
           >
-            Download private mint backup ↓
+            Back up mint key
           </button>
-          <small>Keep this file private with your launch draft. The browser encrypts its local copy.</small>
+          <small>The browser encrypts its local copy. Keep a second copy in private storage.</small>
           {record.backedUp && (
             <fieldset disabled={!!busy}>
               <label>
@@ -190,11 +200,11 @@ export function LaunchInventory({ draft, presetActive, onVerified }) {
                   <button
                     type="button"
                     className="ls-text"
-                    onClick={() => downloadFile('satfold-public-inventory-plan.json', plan)}
+                    onClick={() => inspectRecord('Bitcoin inventory anchor', plan)}
                   >
-                    Download public anchor plan ↓
+                    Inspect anchor plan
                   </button>
-                  <a className="ls-text" href="inventory-setup.md" target="_blank" rel="noreferrer">
+                  <a className="ls-text" href="https://github.com/andredco/satfold/blob/main/docs/inventory-setup.md" target="_blank" rel="noreferrer">
                     Bitcoin Core signing guide ↗
                   </a>
                 </details>
